@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KathaVani Studio — Telugu to English Story & Active Recall</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings), Inter (English Body), Noto Sans Telugu (Crisp Telugu Script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            telugu: ['"Noto Sans Telugu"', 'sans-serif'],
+          },
+          colors: {
+            void: '#070b14',
+            surface: '#0f1626',
+            card: '#151e32',
+            cardHover: '#1b2640',
+            plum: {
+              950: '#070b14',
+              900: '#0f1626',
+              850: '#121a2c',
+              800: '#151e32',
+              700: '#1e293b',
+              600: '#334155',
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'pop-in': 'popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(-6px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.97)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-card: #0f1626;
+      --bg-elevated: #151e32;
+      --border-slate: #1e293b;
+      --cyan: #06b6d4;
+      --indigo: #4f46e5;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background-color: var(--bg-primary);
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .telugu-text {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      line-height: 1.9;
+      letter-spacing: 0.01em;
+    }
+
+    /* Glassmorphism header & bottom mobile nav */
+    .plum-glass {
+      background: rgba(15, 22, 38, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Sentence Card Styling */
+    .recall-card {
+      background: #131b2e;
+      border: 1px solid #1e293b;
+      border-radius: 1.15rem;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .recall-card:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .recall-card-focused {
+      box-shadow: 0 0 0 2px #06b6d4, 0 12px 30px -6px rgba(6, 182, 212, 0.25);
+    }
+
+    .recall-card-mastered {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.12) 0%, #131b2e 100%);
+    }
+
+    .recall-card-practice {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.10) 0%, #131b2e 100%);
+    }
+
+    /* =====================================================================
+       LIGHT MODE THEME OVERRIDES (when <html class="light">)
+    ===================================================================== */
+    html.light, html.light body {
+      --bg-primary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elevated: #e2e8f0;
+      --border-slate: #cbd5e1;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    html.light .plum-glass {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: #cbd5e1;
+    }
+
+    html.light .recall-card {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    html.light .recall-card:hover {
+      border-color: #0284c7;
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.16);
+    }
+
+    html.light .recall-card-mastered {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.12) 0%, #ffffff 100%);
+    }
+
+    html.light .recall-card-practice {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.12) 0%, #ffffff 100%);
+    }
+
+    /* Light-mode surface & typography mappings */
+    html.light .bg-\[\#0f1626\],
+    html.light .bg-plum-900 {
+      background-color: #ffffff !important;
+    }
+    html.light .bg-slate-950,
+    html.light .bg-slate-950\/95,
+    html.light .bg-slate-950\/90,
+    html.light .bg-slate-950\/85,
+    html.light .bg-slate-950\/80,
+    html.light .bg-slate-950\/75,
+    html.light .bg-slate-950\/70 {
+      background-color: #f8fafc !important;
+    }
+    html.light .bg-slate-900\/85,
+    html.light .bg-slate-800 {
+      background-color: #e2e8f0 !important;
+    }
+    html.light .hover\:bg-slate-800:hover,
+    html.light .hover\:bg-slate-700:hover {
+      background-color: #cbd5e1 !important;
+    }
+    html.light .border-slate-800,
+    html.light .border-slate-800\/80,
+    html.light .border-slate-800\/90,
+    html.light .border-slate-700 {
+      border-color: #cbd5e1 !important;
+    }
+    html.light .text-white {
+      color: #0f172a !important;
+    }
+    /* Keep white text on solid vibrant gradient/colored buttons */
+    html.light .from-cyan-500.to-indigo-600,
+    html.light .from-emerald-500.via-cyan-500.to-indigo-600,
+    html.light .bg-cyan-600,
+    html.light .bg-rose-600,
+    html.light .bg-emerald-600,
+    html.light .bg-emerald-500,
+    html.light .from-amber-500.to-orange-500,
+    html.light .from-emerald-500.to-cyan-500,
+    html.light .from-violet-500.to-fuchsia-500 {
+      color: #ffffff !important;
+    }
+    html.light .text-slate-100,
+    html.light .text-slate-200 {
+      color: #1e293b !important;
+    }
+    html.light .text-slate-300 {
+      color: #334155 !important;
+    }
+    html.light .text-slate-400 {
+      color: #475569 !important;
+    }
+    html.light .text-cyan-300,
+    html.light .text-cyan-200 {
+      color: #0369a1 !important;
+    }
+    html.light .text-amber-300,
+    html.light .text-amber-200 {
+      color: #b45309 !important;
+    }
+    html.light .text-emerald-400,
+    html.light .text-emerald-300 {
+      color: #047857 !important;
+    }
+    html.light .text-rose-200,
+    html.light .text-rose-300 {
+      color: #be123c !important;
+    }
+    html.light .story-banner-card {
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 55%, #eef2ff 100%) !important;
+    }
+    html.light .opinion-banner-card {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 55%, #fdf2f8 100%) !important;
+    }
+
+    /* Safe-area spacing for mobile bottom nav */
+    .pb-mobile-safe {
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 768px) {
+      .pb-mobile-safe {
+        padding-bottom: 2.5rem;
+      }
+    }
+
+    .bottom-nav-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Touch target minimum 44px */
+    .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23304d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+  </style>
+</head>
+<body class="flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Ambient Vibrant Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-indigo-600/15 via-cyan-500/5 to-transparent -z-10"></div>
+  <div class="pointer-events-none fixed -top-24 -right-24 w-96 h-96 rounded-full bg-fuchsia-600/10 blur-3xl -z-10"></div>
+  <div class="pointer-events-none fixed top-48 -left-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl -z-10"></div>
+
+  <!-- Toast Notification Container (No alert() or confirm() used) -->
+  <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =====================================================================
+       TOP HEADER
+  ===================================================================== -->
+  <header class="sticky top-0 z-40 plum-glass border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 text-slate-950 font-display font-extrabold text-base shrink-0">
+          కA
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent truncate">
+            KathaVani Studio
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-400 truncate">Telugu → English Active Recall &amp; Fluency</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Pills (3 Tabs Only: Study, Add / Edit, Library) -->
+      <nav aria-label="Primary Desktop Navigation" class="hidden md:flex items-center gap-1.5 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800">
+        <button onclick="switchTab('study')" id="desk-tab-study"
+          class="desk-tab touch-target flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md shadow-cyan-500/20">
+          <span>📖</span>
+          <span>Study</span>
+        </button>
+
+        <button onclick="switchTab('builder')" id="desk-tab-builder"
+          class="desk-tab touch-target flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800">
+          <span>✍️</span>
+          <span>Add / Edit</span>
+        </button>
+
+        <button onclick="switchTab('library')" id="desk-tab-library"
+          class="desk-tab touch-target flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800">
+          <span>📚</span>
+          <span>Library</span>
+          <span id="desk-lib-count" class="px-1.5 py-0.5 text-[11px] rounded-full bg-violet-500/20 text-cyan-200 border border-cyan-500/25">2</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Drawer Trigger (Shows Active Profile Name + Menu Icon) -->
+      <button onclick="toggleSidebar(true)" id="open-sidebar-btn" aria-label="Open Profiles & Settings Sidebar"
+        class="touch-target flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0f1626] border border-slate-800 hover:border-cyan-500/50 text-xs sm:text-sm font-bold text-slate-200 transition shrink-0">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span id="header-active-profile-name">Profile 1</span>
+        <span class="text-base leading-none text-slate-400 pl-0.5">☰</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       SLIDE-OVER SIDEBAR (2 PROFILES, THEME, ACCOUNT/SIGN OUT, JSON BACKUP)
+  ===================================================================== -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)"
+    class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs transition-opacity"></div>
+
+  <aside id="app-sidebar" aria-label="Profiles and Settings Sidebar"
+    class="fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[88vw] bg-[#0f1626] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col">
+
+    <!-- Sidebar Header -->
+    <div class="px-5 h-16 border-b border-slate-800 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="text-base">⚙️</span>
+        <h2 class="font-extrabold text-base text-white">Profiles &amp; Settings</h2>
+      </div>
+      <button onclick="toggleSidebar(false)" aria-label="Close Sidebar"
+        class="touch-target flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+        ✕
+      </button>
+    </div>
+
+    <!-- Sidebar Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+
+      <!-- 1. TWO SEPARATE PROFILES -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">Learner Profiles</span>
+          <span class="text-[11px] text-slate-400">Shared Stories • Own Progress</span>
+        </div>
+
+        <div class="space-y-2" id="sidebar-profiles-list">
+          <!-- Profile 1 -->
+          <div id="profile-card-profile_1" onclick="switchProfile('profile_1')"
+            class="p-3 rounded-xl border border-cyan-500/60 bg-cyan-950/25 cursor-pointer transition flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                P1
+              </div>
+              <div class="min-w-0">
+                <p id="profile-name-profile_1" class="text-sm font-bold text-white truncate">Profile 1</p>
+                <p id="profile-meta-profile_1" class="text-[11px] text-slate-400 truncate">Active Profile</p>
+              </div>
+            </div>
+            <button type="button" onclick="renameProfilePrompt(event, 'profile_1')" title="Rename Profile 1"
+              class="p-1.5 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-slate-800 transition">
+              ✎
+            </button>
+          </div>
+
+          <!-- Profile 2 -->
+          <div id="profile-card-profile_2" onclick="switchProfile('profile_2')"
+            class="p-3 rounded-xl border border-slate-800 bg-slate-950/80 hover:border-slate-700 cursor-pointer transition flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                P2
+              </div>
+              <div class="min-w-0">
+                <p id="profile-name-profile_2" class="text-sm font-bold text-white truncate">Profile 2</p>
+                <p id="profile-meta-profile_2" class="text-[11px] text-slate-400 truncate">Tap to switch</p>
+              </div>
+            </div>
+            <button type="button" onclick="renameProfilePrompt(event, 'profile_2')" title="Rename Profile 2"
+              class="p-1.5 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-slate-800 transition">
+              ✎
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. THEME SWITCHER (LIGHT MODE & DARK MODE) -->
+      <div class="pt-4 border-t border-slate-800 space-y-2.5">
+        <span class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Appearance Theme</span>
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950 border border-slate-800">
+          <button type="button" onclick="setTheme('dark')" id="theme-btn-dark"
+            class="touch-target py-2 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
+            <span>🌙</span>
+            <span>Dark Mode</span>
+          </button>
+          <button type="button" onclick="setTheme('light')" id="theme-btn-light"
+            class="touch-target py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white">
+            <span>☀️</span>
+            <span>Light Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. ACCOUNT & AUTO-SYNC STATUS (EMAIL INFO + SIGN IN / SIGN OUT) -->
+      <div class="pt-4 border-t border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Account &amp; Cloud Sync</span>
+          <span id="sidebar-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-200 border border-amber-500/30">
+            Local Ready
+          </span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
+          <div class="space-y-0.5">
+            <p class="text-[11px] text-slate-400">Signed-in Account:</p>
+            <p id="sidebar-auth-email" class="text-xs sm:text-sm font-bold text-white break-all">Not signed in</p>
+            <p id="sidebar-sync-note" class="text-[11px] text-slate-400 pt-1">
+              Sign in to automatically sync shared stories and each profile's progress to Firestore.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <button type="button" onclick="openEmailLoginModal()" id="sidebar-signin-btn"
+              class="touch-target w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white transition flex items-center justify-center gap-1.5">
+              <span>🔐</span>
+              <span>Sign In with Email</span>
+            </button>
+
+            <button type="button" onclick="logoutEmailAuth()" id="sidebar-signout-btn"
+              class="hidden touch-target w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/35 transition flex items-center justify-center gap-1.5">
+              <span>⏻</span>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. EXPORT / IMPORT JSON BACKUP -->
+      <div class="pt-4 border-t border-slate-800 space-y-2.5">
+        <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-300">Backup &amp; Restore JSON</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="exportStoriesAsJSON()"
+            class="touch-target py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/35 transition flex items-center justify-center gap-1">
+            <span>⬇ Export JSON</span>
+          </button>
+          <label class="touch-target py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer flex items-center justify-center gap-1">
+            <span>⬆ Import JSON</span>
+            <input type="file" accept=".json" onchange="importStoriesFromJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN CONTENT AREA
+  ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 pb-mobile-safe">
+
+    <!-- ===================================================================
+         TAB 1: STUDY & ACTIVE RECALL WORKSPACE
+    =================================================================== -->
+    <section id="view-study" class="space-y-6 sm:space-y-8 animate-fade-in">
+
+      <!-- Story Header & Mastery Progress Card -->
+      <div id="study-header-card" class="story-banner-card rounded-2xl p-4 sm:p-6 bg-gradient-to-br from-plum-900 via-[#121c33] to-plum-900 border border-slate-800 shadow-xl transition-colors">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-500/20 text-rose-200 border border-rose-500/35">
+                Active Story
+              </span>
+              <span id="study-completed-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/45">
+                ✓ Completed
+              </span>
+              <span id="study-sentence-count-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-200 border border-amber-500/30">
+                9 Sentences
+              </span>
+              <!-- Speech Rate Selector -->
+              <div class="inline-flex items-center gap-1 bg-slate-950/90 px-2 py-0.5 rounded-full border border-slate-800 text-[11px]">
+                <span class="text-slate-400">🔊 Speed:</span>
+                <button onclick="setSpeechRate(0.75)" id="rate-0.75" class="rate-btn px-1.5 py-0.5 rounded-full font-bold text-slate-400 hover:text-white">0.75x</button>
+                <button onclick="setSpeechRate(1)" id="rate-1" class="rate-btn px-1.5 py-0.5 rounded-full font-bold bg-cyan-600 text-white">1x</button>
+                <button onclick="setSpeechRate(1.15)" id="rate-1.15" class="rate-btn px-1.5 py-0.5 rounded-full font-bold text-slate-400 hover:text-white">1.15x</button>
+              </div>
+            </div>
+
+            <h2 id="study-story-title" class="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+              The Golden Mango Sapling (బంగారు మామిడి మొక్క)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Read the story in one go, then tap each small Telugu sentence to reveal and verify your English translation.
+            </p>
+          </div>
+
+          <!-- Progress Meter, Completion Toggle & Quick Edit -->
+          <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+            <div class="w-full sm:w-64 bg-slate-950/85 p-3 rounded-xl border border-slate-800">
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-400">Sentence Mastery</span>
+                <span id="progress-label" class="text-emerald-400">0 / 9 Mastered</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleStoryCompleted()" id="study-complete-toggle-btn"
+                class="touch-target flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition">
+                ✓ Mark Completed
+              </button>
+              <button onclick="editCurrentStory()" class="touch-target flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                ✎ Edit Story
+              </button>
+              <button onclick="resetAllSentenceStates()" class="touch-target flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/35 transition">
+                ↺ Reset All
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           STEP 1: FULL STORY IN ONE GO (ENGLISH + TELUGU)
+      ================================================================= -->
+      <div class="rounded-2xl bg-[#0f1626] border border-slate-800 overflow-hidden shadow-lg">
+        <!-- Step 1 Toolbar -->
+        <div class="px-4 sm:px-6 py-4 bg-slate-900/85 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+              1
+            </span>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-white">Full Story in One Go</h3>
+              <p class="text-xs text-slate-400">Read both scripts side-by-side or focus on one language</p>
+            </div>
+          </div>
+
+          <!-- View Mode Toggles -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 w-full sm:w-auto">
+              <button onclick="setFullStoryMode('both')" id="story-mode-both"
+                class="flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
+                Side-by-Side
+              </button>
+              <button onclick="setFullStoryMode('telugu')" id="story-mode-telugu"
+                class="flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+                Telugu Only
+              </button>
+              <button onclick="setFullStoryMode('english')" id="story-mode-english"
+                class="flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+                English Only
+              </button>
+            </div>
+
+            <button onclick="toggleCollapseFullStory()" id="toggle-full-story-btn"
+              class="touch-target px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              Collapse
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 1 Content Grid -->
+        <div id="full-story-wrapper" class="p-4 sm:p-6">
+          <div id="full-story-columns" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Telugu Full Story Panel -->
+            <div id="panel-full-telugu" class="rounded-xl p-4 sm:p-5 bg-gradient-to-b from-amber-500/[0.08] to-transparent border border-amber-500/30">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  తెలుగు కథ (Full Telugu Story)
+                </span>
+                <button onclick="copyTextById('display-full-telugu', 'Full Telugu story')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#0f1626] hover:bg-slate-800 text-amber-200 border border-amber-500/25 transition">
+                  Copy
+                </button>
+              </div>
+              <p id="display-full-telugu" class="telugu-text text-base sm:text-lg text-slate-100 whitespace-pre-line"></p>
+            </div>
+
+            <!-- English Full Story Panel -->
+            <div id="panel-full-english" class="rounded-xl p-4 sm:p-5 bg-gradient-to-b from-cyan-500/[0.08] to-transparent border border-cyan-500/25">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  Full English Story
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button id="full-story-listen-btn" onclick="toggleFullStorySpeech(this)"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-500/30 transition flex items-center gap-1">
+                    <span>🔊 Listen</span>
+                  </button>
+                  <button id="full-story-stop-btn" onclick="stopAllSpeech()"
+                    class="hidden px-2 py-1 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-500/35 transition flex items-center gap-1"
+                    title="Stop Audio">
+                    <span>⏹ Stop</span>
+                  </button>
+                  <button onclick="copyTextById('display-full-english', 'Full English story')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#0f1626] hover:bg-slate-800 text-cyan-200 border border-cyan-500/25 transition">
+                    Copy
+                  </button>
+                </div>
+              </div>
+              <p id="display-full-english" class="text-sm sm:text-base leading-relaxed text-slate-100 whitespace-pre-line"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           STEP 2: SENTENCE-BY-SENTENCE ACTIVE RECALL
+      ================================================================= -->
+      <div class="space-y-4">
+        <!-- Step 2 Controls Bar -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-[#0f1626] border border-slate-800 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                2
+              </span>
+              <div>
+                <h3 class="font-bold text-base sm:text-lg text-white">Sentence-by-Sentence Active Recall</h3>
+                <p class="text-xs text-slate-400">
+                  Translate the small Telugu sentence in your mind or aloud, then <span class="text-cyan-300 font-bold">tap the card</span> to reveal the English translation.
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Toggles -->
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="touch-target flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200 cursor-pointer select-none">
+                <input type="checkbox" id="toggle-attempt-box" onchange="renderRecallCards()" class="w-4 h-4 accent-cyan-500 rounded">
+                <span>Type My Attempt Box</span>
+              </label>
+
+              <button onclick="toggleLayoutColumns()" id="layout-cols-btn"
+                class="hidden lg:inline-flex touch-target items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-950 hover:bg-slate-800 text-slate-200 border border-slate-800 transition">
+                <span>⚏ 1-Col / 2-Col</span>
+              </button>
+
+              <button onclick="revealAllCards()"
+                class="touch-target px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-500/30 transition">
+                👁 Reveal All
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <button onclick="setCardFilter('all')" id="filter-all"
+              class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
+              All Sentences
+            </button>
+            <button onclick="setCardFilter('unrevealed')" id="filter-unrevealed"
+              class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white">
+              Unrevealed
+            </button>
+            <button onclick="setCardFilter('practice')" id="filter-practice"
+              class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white">
+              Practice Again
+            </button>
+            <button onclick="setCardFilter('mastered')" id="filter-mastered"
+              class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white">
+              Mastered
+            </button>
+          </div>
+        </div>
+
+        <!-- Sentence Cards Grid -->
+        <div id="recall-cards-grid" class="grid grid-cols-1 gap-4">
+          <!-- Dynamically populated cards -->
+        </div>
+      </div>
+
+      <!-- =================================================================
+           STEP 3: EXPRESS YOUR OPINION IN ENGLISH IN ONE GO
+      ================================================================= -->
+      <div class="opinion-banner-card rounded-2xl p-4 sm:p-7 bg-gradient-to-br from-violet-950/50 via-[#12182d] to-fuchsia-950/35 border border-cyan-500/30 shadow-xl space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">
+              3
+            </span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white">Express Your Opinion in English (In One Go!)</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                Look at the Telugu or English story above and speak or write your thoughts, summary, and moral in English without stopping.
+              </p>
+            </div>
+          </div>
+
+          <!-- Speaking Timer (Stopwatch + 1-min / 2-min Countdown) -->
+          <div class="flex flex-wrap items-center gap-2 bg-slate-950/90 p-2.5 rounded-2xl border border-cyan-500/25 self-start lg:self-auto">
+            <div class="flex items-center gap-1 text-[11px] font-bold">
+              <button onclick="setTimerMode('stopwatch')" id="tmode-stopwatch" class="px-2 py-1 rounded-lg bg-cyan-600 text-white">Stopwatch</button>
+              <button onclick="setTimerMode('1min')" id="tmode-1min" class="px-2 py-1 rounded-lg text-slate-400 hover:text-white">1m</button>
+              <button onclick="setTimerMode('2min')" id="tmode-2min" class="px-2 py-1 rounded-lg text-slate-400 hover:text-white">2m</button>
+            </div>
+            <span id="speaking-timer-display" class="font-mono text-lg font-extrabold text-amber-300 px-2">00:00</span>
+            <button onclick="toggleSpeakingTimer()" id="speaking-timer-btn"
+              class="touch-target px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white transition">
+              Start
+            </button>
+            <button onclick="resetSpeakingTimer()"
+              class="touch-target px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-rose-200 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Guided Speaking & Reflection Prompts -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-950/75 border border-rose-500/25">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-300">Prompt 1 • Core Message</span>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              "What is the core message of this story in your own words?"
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/75 border border-cyan-500/25">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">Prompt 2 • Character Choice</span>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              "Do you agree with the main character's choice? Why or why not?"
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/75 border border-amber-500/25">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Prompt 3 • Real-Life Connection</span>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              "How does this lesson apply to everyday life or your own experience?"
+            </p>
+          </div>
+        </div>
+
+        <!-- Auto-Saved Opinion Scratchpad -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="opinion-scratchpad" class="text-xs font-bold text-cyan-200">
+              Your English Opinion &amp; Retelling Scratchpad (Auto-saved for active profile):
+            </label>
+            <span id="opinion-word-counter" class="text-xs font-semibold text-amber-300">0 words</span>
+          </div>
+          <textarea id="opinion-scratchpad" rows="4" oninput="onOpinionChanged()"
+            placeholder="Express your thoughts about the story in English in one go... e.g., 'In my opinion, the main lesson of this story is that selfless actions create lasting value for everyone...'"
+            class="w-full rounded-xl bg-slate-950/95 border border-slate-800 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 p-4 text-sm sm:text-base text-white placeholder-slate-500 outline-none transition"></textarea>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: ADD / EDIT STORY & BULK SENTENCE FRAMER
+    =================================================================== -->
+    <section id="view-builder" class="hidden space-y-6 animate-fade-in">
+      <div class="rounded-2xl p-4 sm:p-7 bg-[#0f1626] border border-slate-800 shadow-xl space-y-6">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-violet-500/20 text-cyan-200 border border-cyan-500/30">
+              Shared Across All Profiles
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Create or Edit Bilingual Story</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+              Stories added or edited here are automatically visible across all profiles.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openNewStoryForm()" class="touch-target px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              + Blank New Story
+            </button>
+            <button onclick="saveStoryForm()" class="touch-target px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 via-cyan-500 to-indigo-600 hover:brightness-110 text-white shadow-lg shadow-cyan-500/20 transition">
+              ✓ Save &amp; Practice
+            </button>
+          </div>
+        </div>
+
+        <input type="hidden" id="form-story-id" value="" />
+
+        <!-- Title Input -->
+        <div>
+          <label for="form-story-title" class="block text-xs font-extrabold uppercase tracking-wider text-rose-200 mb-2">
+            Story Title (English &amp; Telugu) *
+          </label>
+          <input type="text" id="form-story-title"
+            placeholder="e.g., The Honest Woodcutter (నిజాయితీ గల కట్టెలు కొట్టేవాడు)"
+            class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 px-4 py-3 text-sm sm:text-base text-white placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <!-- Auto-Translate & Split Toolbar (Full-Width Above Split-Pane for Symmetrical Alignment) -->
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <p class="text-xs text-slate-300">
+            <span class="text-amber-300 font-bold">Optional Auto-Fill:</span> Paste your English story below, then auto-translate to Telugu &amp; generate editable sentence cards—or fill both boxes manually.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="auto-split-mode"
+              class="rounded-lg bg-[#0f1626] border border-slate-700 text-xs font-semibold text-slate-200 px-3 py-2 outline-none focus:border-cyan-400">
+              <option value="chunk" selected>Smart Short Chunks (Punctuation &amp; Conjunctions)</option>
+              <option value="sentence">Full Sentences (. ! ?)</option>
+            </select>
+            <button type="button" id="auto-translate-split-btn" onclick="autoTranslateAndSplitEnglish()"
+              class="touch-target px-3.5 py-2 rounded-lg text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-slate-950 shadow-sm transition flex items-center gap-1.5">
+              <span>✨ Auto-Translate &amp; Split to Telugu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Split-Pane Full English & Full Telugu Inputs (Even Side-by-Side Alignment) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+          <div class="flex flex-col">
+            <label for="form-full-english" class="block text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-2">
+              Full English Story *
+            </label>
+            <textarea id="form-full-english" rows="6"
+              placeholder="Paste the full English story text here..."
+              class="flex-1 w-full min-h-[168px] rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 p-4 text-sm sm:text-base leading-relaxed text-white placeholder-slate-500 outline-none transition"></textarea>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="form-full-telugu" class="block text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+              Full Telugu Translation (పూర్తి తెలుగు కథ) *
+            </label>
+            <textarea id="form-full-telugu" rows="6"
+              placeholder="పూర్తి తెలుగు అనువాదాన్ని ఇక్కడ పేస్ట్ చేయండి..."
+              class="telugu-text flex-1 w-full min-h-[168px] rounded-xl bg-slate-950 border border-slate-800 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 p-4 text-sm sm:text-base text-white placeholder-slate-500 outline-none transition"></textarea>
+          </div>
+        </div>
+
+        <!-- Broken-Down Small Sentence Pairs Section -->
+        <div class="pt-5 border-t border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">Small Sentence Pairs (Telugu → English)</h3>
+              <p class="text-xs text-slate-400">
+                Each Telugu line becomes an interactive tap-to-reveal card.
+              </p>
+            </div>
+
+            <!-- Toggle Row Editor vs Smart Bulk Paste Splitter -->
+            <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 self-start">
+              <button type="button" onclick="setBuilderInputMode('rows')" id="bmode-rows-btn"
+                class="px-3.5 py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition">
+                Card Rows
+              </button>
+              <button type="button" onclick="setBuilderInputMode('bulk')" id="bmode-bulk-btn"
+                class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                ⚡ Smart Bulk Paste
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode 1: Individual Reorderable Rows -->
+          <div id="builder-mode-rows" class="space-y-3">
+            <div id="builder-rows-container" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+
+            <button type="button" onclick="appendPairRow('', '')"
+              class="touch-target w-full py-3 rounded-xl border-2 border-dashed border-slate-700 hover:border-cyan-400 text-xs sm:text-sm font-extrabold text-cyan-300 hover:bg-cyan-500/5 transition">
+              + Add Another Telugu → English Sentence Pair
+            </button>
+          </div>
+
+          <!-- Mode 2: Smart Bulk Paste Splitter -->
+          <div id="builder-mode-bulk" class="hidden space-y-4 p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-cyan-500/30">
+            <div class="flex items-start gap-2.5 text-xs text-slate-300">
+              <span class="text-amber-400 font-extrabold">⚡</span>
+              <p>
+                Paste your broken-down <strong>Telugu sentences (1 per line)</strong> in the left box and the matching <strong>English translations (1 per line)</strong> in the right box. Empty lines are automatically ignored.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-amber-300 mb-1.5">Telugu Small Sentences (1 per line)</label>
+                <textarea id="bulk-telugu-input" rows="8"
+                  placeholder="అనగనగా ఒక అడవిలో ఒక సింహం ఉండేది.&#10;అది ప్రతిరోజూ జంతువులను వేటాడేది.&#10;ఒకరోజు ఒక చిన్న కుందేలు దానికి ఎదురైంది."
+                  class="telugu-text w-full rounded-xl bg-[#0f1626] border border-slate-800 focus:border-amber-500 p-3.5 text-sm text-white outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cyan-300 mb-1.5">Matching English Translations (1 per line)</label>
+                <textarea id="bulk-english-input" rows="8"
+                  placeholder="Once upon a time, a lion lived in a forest.&#10;It used to hunt animals every day.&#10;One day, a little rabbit came across it."
+                  class="w-full rounded-xl bg-[#0f1626] border border-slate-800 focus:border-cyan-400 p-3.5 text-sm text-white outline-none"></textarea>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="button" onclick="convertBulkPasteToRows()"
+                class="touch-target px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white transition">
+                Auto-Generate Sentence Cards →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Save Actions -->
+        <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row justify-end gap-2.5">
+          <button onclick="switchTab('study')" class="touch-target px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-rose-200 transition">
+            Cancel
+          </button>
+          <button onclick="saveStoryForm()" class="touch-target px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 via-cyan-500 to-indigo-600 hover:brightness-110 text-white shadow-lg shadow-cyan-500/20 transition">
+            ✓ Save &amp; Open in Study Mode
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: STORY LIBRARY
+    =================================================================== -->
+    <section id="view-library" class="hidden space-y-6 animate-fade-in">
+      <div class="rounded-2xl p-4 sm:p-7 bg-[#0f1626] border border-slate-800 shadow-xl space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-200 border border-amber-500/30">
+              Shared Bilingual Collection
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">Your Story Library</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+              Stories are shared across all profiles; completion status is tracked individually per profile.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openNewStoryForm()"
+              class="touch-target px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md shadow-cyan-500/20 transition">
+              + Create New Story
+            </button>
+            <button onclick="restoreSampleStories()"
+              class="touch-target px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              ↺ Restore Sample Stories
+            </button>
+          </div>
+        </div>
+
+        <!-- Library Filter Pills (All / Completed / In Progress) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button onclick="setLibraryFilter('all')" id="lib-filter-all"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
+            All Stories
+          </button>
+          <button onclick="setLibraryFilter('completed')" id="lib-filter-completed"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white">
+            ✓ Completed
+          </button>
+          <button onclick="setLibraryFilter('pending')" id="lib-filter-pending"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white">
+            In Progress
+          </button>
+        </div>
+
+        <div id="library-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       MOBILE BOTTOM NAVIGATION BAR (<768px — 3 TABS ONLY)
+  ===================================================================== -->
+  <nav aria-label="Mobile Bottom Navigation"
+    class="md:hidden fixed bottom-0 inset-x-0 z-40 plum-glass border-t border-slate-800/90 bottom-nav-safe">
+    <div class="grid grid-cols-3 gap-1 px-2 pt-1.5">
+      <button onclick="switchTab('study')" id="mob-tab-study"
+        class="mob-tab touch-target flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-200 bg-gradient-to-t from-cyan-500/20 to-indigo-600/20 border border-cyan-500/30">
+        <span class="text-base leading-none">📖</span>
+        <span class="text-[11px] font-bold mt-1">Study</span>
+      </button>
+
+      <button onclick="switchTab('builder')" id="mob-tab-builder"
+        class="mob-tab touch-target flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white">
+        <span class="text-base leading-none">✍️</span>
+        <span class="text-[11px] font-semibold mt-1">Add / Edit</span>
+      </button>
+
+      <button onclick="switchTab('library')" id="mob-tab-library"
+        class="mob-tab touch-target flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white">
+        <span class="text-base leading-none">📚</span>
+        <span class="text-[11px] font-semibold mt-1">Library</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       EMAIL & PASSWORD AUTHENTICATION MODAL (DARK/LIGHT ADAPTIVE)
+  ===================================================================== -->
+  <div id="email-login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#0f1626] border border-cyan-500/35 shadow-2xl p-5 sm:p-6 space-y-4 animate-pop-in">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Account Sign In</h3>
+          <p class="text-xs text-slate-400">Firebase Email/Password Authentication (<code class="text-cyan-300">kathavani-9c669</code>)</p>
+        </div>
+        <button onclick="closeEmailLoginModal()" class="touch-target flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800">
+          ✕
+        </button>
+      </div>
+
+      <form id="email-login-form" onsubmit="submitEmailLogin(event)" class="space-y-3.5">
+        <div>
+          <label for="login-email-input" class="block text-xs font-bold text-slate-300 mb-1.5">Email Address</label>
+          <input type="email" id="login-email-input" required autocomplete="email"
+            placeholder="you@example.com"
+            class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="login-password-input" class="block text-xs font-bold text-slate-300 mb-1.5">Password</label>
+          <div class="relative flex items-center">
+            <input type="password" id="login-password-input" required autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 pl-3.5 pr-11 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+            <button type="button" onclick="togglePasswordVisibility()" id="toggle-pass-vis-btn"
+              class="absolute right-2.5 p-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-cyan-300 transition"
+              title="Show / Hide Password">
+              👁
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error-msg" class="hidden text-xs font-bold text-rose-300 bg-rose-950/60 border border-rose-500/35 rounded-xl px-3 py-2"></p>
+
+        <div class="flex flex-col sm:flex-row justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEmailLoginModal()"
+            class="touch-target px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">
+            Cancel
+          </button>
+          <button type="submit" id="login-submit-btn"
+            class="touch-target px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 via-cyan-500 to-indigo-600 hover:brightness-110 text-white shadow-lg shadow-cyan-500/20 transition">
+            Sign In
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT (FIREBASE v11 MODULAR SDK + SHARED STORIES + DUAL PROFILE PROGRESS)
+  ===================================================================== -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+    // =========================================================================
+    // FIREBASE CONFIGURATION FOR PROJECT: kathavani-9c669
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBkqh1LWfrFxxJhZK65NPXDoZdrOvQejX0",
+      authDomain: "kathavani-9c669.firebaseapp.com",
+      projectId: "kathavani-9c669",
+      storageBucket: "kathavani-9c669.firebasestorage.app",
+      messagingSenderId: "466447342275",
+      appId: "1:466447342275:web:1ff7cd01249f1b873be076",
+      measurementId: "G-17NMMKQP0N"
+    };
+
+    const FIRESTORE_COLLECTION = "kathavani_stories";
+    const STORAGE_SHARED_STORIES_KEY = "kathavani_shared_stories_v4";
+    const STORAGE_ACTIVE_PROFILE_KEY = "kathavani_active_profile_v3";
+    const STORAGE_PROFILE_NAMES_KEY = "kathavani_profile_names_v3";
+    const STORAGE_THEME_KEY = "kathavani_theme_v3";
+
+    // Legacy storage keys for seamless one-time migration
+    const LEGACY_P1_STORIES_KEY = "kathavani_profile_1_stories_v3";
+    const LEGACY_P2_STORIES_KEY = "kathavani_profile_2_stories_v3";
+    const LEGACY_V2_STORIES_KEY = "kathavani_crimson_stories_v2";
+
+    // 2 Rich, Realistic Pre-Loaded Sample Stories
+    const SAMPLE_STORIES = [
+      {
+        id: "sample-mango-sapling",
+        title: "The Wise Farmer & The Mango Sapling (తెలివైన రైతు మరియు మామిడి మొక్క)",
+        fullEnglish:
+          "Once upon a time, in a peaceful green village, there lived an eighty-year-old farmer named Ramayya. One bright morning, he was carefully planting tiny mango saplings in his backyard.\n" +
+          "A young traveler walking past the fence stopped and looked at him in surprise. \"Grandfather, you are already eighty years old! It will take at least ten years for these saplings to grow into trees and bear fruit. You may not even be around to taste them, so why are you working so hard?\" he asked.\n" +
+          "Ramayya wiped his brow, smiled warmly, and replied, \"My son, the sweet mangoes I enjoyed throughout my childhood came from trees planted by my ancestors. Today, I am planting these saplings so that my children and grandchildren can enjoy their shade and fruit. True happiness lies in doing good deeds for future generations, not just for ourselves.\"\n" +
+          "Deeply moved by the old man's wisdom, the young traveler realized his own selfishness and immediately stepped forward to help Ramayya water the saplings.",
+        fullTelugu:
+          "అనగనగా ఒక ప్రశాంతమైన పచ్చని గ్రామంలో రామయ్య అనే ఎనభై ఏళ్ల వృద్ధ రైతు ఉండేవాడు. ఒకరోజు ఉదయం అతను తన ఇంటి పెరట్లో చిన్న మామిడి మొక్కలను ఎంతో శ్రద్ధగా నాటుతున్నాడు.\n" +
+          "ఆ దారిలో వెళ్తున్న ఒక యువ ప్రయాణికుడు ఆగి, రామయ్యను ఆశ్చర్యంగా చూశాడు. \"తాతగారూ, మీకు ఇప్పటికే ఎనభై ఏళ్లు నిండాయి కదా! ఈ చిన్న మొక్కలు పెద్ద చెట్లై పండ్లు ఇవ్వడానికి కనీసం పదేళ్లు పడుతుంది. మీరు ఆ పండ్లను తినలేరు కదా, మరి ఎందుకు ఇంత కష్టపడుతున్నారు?\" అని అడిగాడు.\n" +
+          "రామయ్య తన నుదుటిపై చెమట తుడుచుకుని, చిరునవ్వుతో ఇలా సమాధానం ఇచ్చాడు: \"నాయనా, నేను చిన్నప్పటి నుండి తిన్న తీయని మామిడి పండ్ల చెట్లను నా పూర్వీకులు నాటారు. ఇప్పుడు నేను నాటే ఈ మొక్కల నీడను, పండ్లను నా పిల్లలు, మనవళ్లు ఆస్వాదిస్తారు. మనం కేవలం మన కోసమే కాకుండా, రాబోయే తరాల కోసం మంచి పనులు చేయడంలోనే నిజమైన ఆనందం ఉంది.\"\n" +
+          "ఆ పెద్దాయన వివేకవంతమైన మాటలకు కదిలిపోయిన ఆ యువకుడు తన స్వార్థాన్ని తెలుసుకుని, వెంటనే ముందుకు వచ్చి రామయ్యతో కలిసి మొక్కలకు నీళ్లు పోయడానికి సహాయం చేశాడు.",
+        pairs: [
+          {
+            telugu: "అనగనగా ఒక ప్రశాంతమైన పచ్చని గ్రామంలో రామయ్య అనే ఎనభై ఏళ్ల వృద్ధ రైతు ఉండేవాడు.",
+            english: "Once upon a time, in a peaceful green village, there lived an eighty-year-old farmer named Ramayya."
+          },
+          {
+            telugu: "ఒకరోజు ఉదయం అతను తన ఇంటి పెరట్లో చిన్న మామిడి మొక్కలను ఎంతో శ్రద్ధగా నాటుతున్నాడు.",
+            english: "One bright morning, he was carefully planting tiny mango saplings in his backyard."
+          },
+          {
+            telugu: "ఆ దారిలో వెళ్తున్న ఒక యువ ప్రయాణికుడు ఆగి, రామయ్యను ఆశ్చర్యంగా చూశాడు.",
+            english: "A young traveler walking past stopped and looked at Ramayya in surprise."
+          },
+          {
+            telugu: "ఈ చిన్న మొక్కలు పెద్ద చెట్లై పండ్లు ఇవ్వడానికి కనీసం పదేళ్లు పడుతుంది.",
+            english: "It will take at least ten years for these tiny saplings to grow into trees and bear fruit."
+          },
+          {
+            telugu: "మీరు ఆ పండ్లను తినలేరు కదా, మరి ఎందుకు ఇంత కష్టపడుతున్నారు?",
+            english: "You will not be able to eat those fruits, so why are you working so hard?"
+          },
+          {
+            telugu: "నేను చిన్నప్పటి నుండి తిన్న తీయని మామిడి పండ్ల చెట్లను నా పూర్వీకులు నాటారు.",
+            english: "The sweet mango trees whose fruits I enjoyed since childhood were planted by my ancestors."
+          },
+          {
+            telugu: "ఇప్పుడు నేను నాటే ఈ మొక్కల పండ్లను నా పిల్లలు, మనవళ్లు ఆస్వాదిస్తారు.",
+            english: "Now, my children and grandchildren will enjoy the fruits of the saplings I plant today."
+          },
+          {
+            telugu: "మనం కేవలం మన కోసమే కాకుండా, రాబోయే తరాల కోసం మంచి పనులు చేయాలి.",
+            english: "We should not live only for ourselves, but also do good deeds for future generations."
+          },
+          {
+            telugu: "ఆ పెద్దాయన మాటలకు కదిలిపోయిన ఆ యువకుడు తన స్వార్థాన్ని తెలుసుకుని సహాయం చేయడానికి ముందుకు వచ్చాడు.",
+            english: "Moved by the old man's words, the young man realized his selfishness and stepped forward to help."
+          }
+        ],
+        opinionNote: "",
+        updatedAt: Date.now()
+      },
+      {
+        id: "sample-cracked-pot",
+        title: "The Tale of Two Water Pots (రెండు నీటి కుండల కథ)",
+        fullEnglish:
+          "A water bearer in a village carried two large clay pots every morning on the ends of a wooden pole across his shoulders. One pot was flawless and always delivered a full portion of water, while the other pot had a small crack and arrived only half full.\n" +
+          "For two whole years, the cracked pot felt ashamed of its imperfection and apologized to the water bearer one day by the stream. \"I am so sorry that water leaks out through my crack all the way back to your house,\" the pot said sadly.\n" +
+          "The water bearer smiled kindly and replied, \"Have you noticed that bright, colorful wildflowers grow only on your side of the path, and not on the other pot's side? Knowing about your flaw, I planted flower seeds along your side of the trail, and every day you have watered them without even realizing it.\"\n" +
+          "The cracked pot finally understood that our unique flaws can bring unexpected beauty into the world when used with kindness.",
+        fullTelugu:
+          "ఒక గ్రామంలో నీళ్లు మోసే వ్యక్తి ప్రతిరోజూ ఉదయం తన భుజాలపై ఒక కర్రకు రెండు వైపులా రెండు పెద్ద మట్టి కుండలను కట్టుకుని నీళ్లు తెచ్చేవాడు. వాటిలో ఒక కుండ ఏ లోపం లేకుండా నిండుగా నీళ్లను చేర్చేది, కానీ రెండో కుండకు ఒక చిన్న పగులు ఉండటం వల్ల ఇంటికి చేరేసరికి సగం నీళ్లు మాత్రమే మిగిలేవి.\n" +
+          "రెండు సంవత్సరాల పాటు ఆ పగిలిన కుండ తన లోపాన్ని తలుచుకుని ఎంతో సిగ్గుపడింది. ఒకరోజు వాగు దగ్గర ఆ వ్యక్తికి క్షమాపణ చెబుతూ, \"నా పగులు వల్ల దారి పొడవునా నీళ్లు కారిపోతున్నాయి, నన్ను క్షమించండి\" అని బాధగా అంది.\n" +
+          "ఆ నీళ్లు మోసే వ్యక్తి దయతో నవ్వుతూ, \"నువ్వు ఎప్పుడైనా గమనించావా? దారిలో నీ వైపు మాత్రమే రంగురంగుల అందమైన అడవి పూలు పూశాయి, రెండో కుండ వైపు లేవు. నీ పగులు గురించి తెలిసే నేను ఆ దారిలో పూల విత్తనాలు చల్లాను; నువ్వు తెలియకుండానే ప్రతిరోజూ వాటికి నీళ్లు పోస్తున్నావు\" అని చెప్పాడు.\n" +
+          "మనలో ఉన్న లోపాలను కూడా ప్రేమతో, మంచితనంతో ఉపయోగిస్తే అవి ప్రపంచానికి ఎంతో అందాన్ని తెస్తాయని ఆ పగిలిన కుండ అప్పుడు అర్థం చేసుకుంది.",
+        pairs: [
+          {
+            telugu: "ఒక గ్రామంలో నీళ్లు మోసే వ్యక్తి ప్రతిరోజూ ఉదయం రెండు పెద్ద మట్టి కుండలలో నీళ్లు తెచ్చేవాడు.",
+            english: "A water bearer in a village carried water every morning in two large clay pots."
+          },
+          {
+            telugu: "వాటిలో ఒక కుండ ఏ లోపం లేకుండా నిండుగా నీళ్లను చేర్చేది.",
+            english: "One of the pots had no flaws and always delivered a full portion of water."
+          },
+          {
+            telugu: "కానీ రెండో కుండకు ఒక చిన్న పగులు ఉండటం వల్ల సగం నీళ్లు మాత్రమే మిగిలేవి.",
+            english: "However, because the second pot had a small crack, only half the water remained."
+          },
+          {
+            telugu: "రెండు సంవత్సరాల పాటు ఆ పగిలిన కుండ తన లోపాన్ని తలుచుకుని ఎంతో సిగ్గుపడింది.",
+            english: "For two whole years, the cracked pot felt deeply ashamed of its imperfection."
+          },
+          {
+            telugu: "నా పగులు వల్ల దారి పొడవునా నీళ్లు కారిపోతున్నాయి, నన్ను క్షమించండి.",
+            english: "Water leaks out through my crack all along the path; please forgive me."
+          },
+          {
+            telugu: "దారిలో నీ వైపు మాత్రమే రంగురంగుల అందమైన పూలు పూశాయి, గమనించావా?",
+            english: "Have you noticed that colorful, beautiful flowers bloomed only on your side of the path?"
+          },
+          {
+            telugu: "నీ పగులు గురించి తెలిసే నేను ఆ దారిలో పూల విత్తనాలు చల్లాను.",
+            english: "Knowing about your flaw, I planted flower seeds along your side of the trail."
+          },
+          {
+            telugu: "మనలో ఉన్న లోపాలను కూడా మంచితనంతో ఉపయోగిస్తే అవి ప్రపంచానికి అందాన్ని తెస్తాయి.",
+            english: "When our flaws are used with kindness, they can bring unexpected beauty into the world."
+          }
+        ],
+        opinionNote: "",
+        updatedAt: Date.now() - 10000
+      }
+    ];
+
+    // Profile & Theme State
+    let activeProfileId = "profile_1"; // 'profile_1' | 'profile_2'
+    let profileNames = {
+      profile_1: "Profile 1",
+      profile_2: "Profile 2"
+    };
+    let currentTheme = "dark"; // 'dark' | 'light'
+
+    // Shared Story Catalog (Visible across ALL profiles)
+    let stories = [];
+
+    // Per-Profile Progress State
+    let activeStoryId = null;
+    let cardStates = {};       // { [storyId]: { [idx]: { revealed: bool, status: 'none'|'mastered'|'practice', attempt: string } } }
+    let completedStories = {}; // { [storyId]: true }
+    let opinionNotes = {};     // { [storyId]: "user's personal opinion text" }
+
+    // UI Filters & Layout
+    let currentFilter = "all";        // 'all' | 'unrevealed' | 'practice' | 'mastered'
+    let currentLibraryFilter = "all"; // 'all' | 'completed' | 'pending'
+    let isTwoColDesktop = false;
+    let fullStoryMode = "both";       // 'both' | 'telugu' | 'english'
+    let isFullStoryCollapsed = false;
+    let focusedIndex = 0;
+
+    // Speech Synthesis State
+    let speechRate = 1;
+
+    // Timer State
+    let timerMode = "stopwatch"; // 'stopwatch' | '1min' | '2min'
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    // Firebase Runtime State
+    let firebaseAppInstance = null;
+    let authInstance = null;
+    let db = null;
+    let firestoreUnsubscribe = null;
+    let authUnsubscribe = null;
+    let currentAuthUser = null;
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      initProfilesMeta();
+      loadSharedStories();
+      loadProfileProgress(activeProfileId);
+      renderStudyView();
+      renderLibraryView();
+      updateSidebarProfilesUI();
+      setupKeyboardShortcuts();
+      initFirebaseAndAutoSync();
+    });
+
+    // =========================================================================
+    // SIDEBAR & THEME MANAGEMENT
+    // =========================================================================
+    window.toggleSidebar = function (open) {
+      const sidebar = document.getElementById("app-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      if (open) {
+        updateSidebarProfilesUI();
+        backdrop.classList.remove("hidden");
+        sidebar.classList.remove("translate-x-full");
+      } else {
+        sidebar.classList.add("translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+    };
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+      if (savedTheme === "light" || savedTheme === "dark") {
+        currentTheme = savedTheme;
+      }
+      applyThemeUI(currentTheme);
+    }
+
+    window.setTheme = function (theme) {
+      currentTheme = theme;
+      localStorage.setItem(STORAGE_THEME_KEY, theme);
+      applyThemeUI(theme);
+    };
+
+    function applyThemeUI(theme) {
+      const htmlEl = document.documentElement;
+      const darkBtn = document.getElementById("theme-btn-dark");
+      const lightBtn = document.getElementById("theme-btn-light");
+
+      if (theme === "light") {
+        htmlEl.classList.remove("dark");
+        htmlEl.classList.add("light");
+        if (lightBtn) {
+          lightBtn.className = "touch-target py-2 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white";
+        }
+        if (darkBtn) {
+          darkBtn.className = "touch-target py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white";
+        }
+      } else {
+        htmlEl.classList.remove("light");
+        htmlEl.classList.add("dark");
+        if (darkBtn) {
+          darkBtn.className = "touch-target py-2 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white";
+        }
+        if (lightBtn) {
+          lightBtn.className = "touch-target py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white";
+        }
+      }
+    }
+
+    // =========================================================================
+    // SHARED STORY CATALOG + PER-PROFILE PROGRESS STORAGE
+    // =========================================================================
+    function getProfileProgressKey(pid) {
+      return `kathavani_${pid}_progress_v4`;
+    }
+
+    function initProfilesMeta() {
+      try {
+        const savedNames = localStorage.getItem(STORAGE_PROFILE_NAMES_KEY);
+        if (savedNames) {
+          const parsed = JSON.parse(savedNames);
+          if (parsed && typeof parsed === "object") {
+            profileNames = { ...profileNames, ...parsed };
+          }
+        }
+      } catch (e) {}
+
+      const savedPid = localStorage.getItem(STORAGE_ACTIVE_PROFILE_KEY);
+      if (savedPid === "profile_1" || savedPid === "profile_2") {
+        activeProfileId = savedPid;
+      }
+    }
+
+    function loadSharedStories() {
+      const mergedMap = new Map();
+
+      // 1. Load primary shared catalog if present
+      try {
+        const rawShared = localStorage.getItem(STORAGE_SHARED_STORIES_KEY);
+        if (rawShared) {
+          const arr = JSON.parse(rawShared);
+          if (Array.isArray(arr)) {
+            arr.forEach(s => {
+              if (s && s.id) mergedMap.set(s.id, s);
+            });
+          }
+        }
+      } catch (e) {}
+
+      // 2. If shared catalog is empty, migrate any stories from legacy profile keys
+      if (mergedMap.size === 0) {
+        [LEGACY_P1_STORIES_KEY, LEGACY_P2_STORIES_KEY, LEGACY_V2_STORIES_KEY].forEach((legKey) => {
+          try {
+            const rawLeg = localStorage.getItem(legKey);
+            if (rawLeg) {
+              const arr = JSON.parse(rawLeg);
+              if (Array.isArray(arr)) {
+                arr.forEach(s => {
+                  if (s && s.id) {
+                    const existing = mergedMap.get(s.id);
+                    if (!existing || (s.updatedAt || 0) > (existing.updatedAt || 0)) {
+                      mergedMap.set(s.id, s);
+                    }
+                  }
+                });
+              }
+            }
+          } catch (e) {}
+        });
+      }
+
+      if (mergedMap.size > 0) {
+        stories = Array.from(mergedMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      } else {
+        stories = JSON.parse(JSON.stringify(SAMPLE_STORIES));
+      }
+
+      saveSharedStoriesLocal();
+    }
+
+    function saveSharedStoriesLocal() {
+      try {
+        localStorage.setItem(STORAGE_SHARED_STORIES_KEY, JSON.stringify(stories));
+      } catch (err) {
+        showToast("Browser storage quota warning.", "error");
+      }
+    }
+
+    function loadProfileProgress(pid) {
+      cardStates = {};
+      completedStories = {};
+      opinionNotes = {};
+      activeStoryId = null;
+
+      try {
+        const rawProg = localStorage.getItem(getProfileProgressKey(pid));
+        if (rawProg) {
+          const parsed = JSON.parse(rawProg);
+          if (parsed && typeof parsed === "object") {
+            cardStates = parsed.cardStates || {};
+            completedStories = parsed.completedStories || {};
+            opinionNotes = parsed.opinionNotes || {};
+            activeStoryId = parsed.activeStoryId || null;
+          }
+        } else {
+          // One-time migration from v3 profile keys if present
+          const legacyStatesRaw = localStorage.getItem(`kathavani_${pid}_card_states_v3`);
+          if (legacyStatesRaw) {
+            cardStates = JSON.parse(legacyStatesRaw) || {};
+          }
+          activeStoryId = localStorage.getItem(`kathavani_${pid}_active_id_v3`) || null;
+          stories.forEach((s) => {
+            if (s.opinionNote && !opinionNotes[s.id]) {
+              opinionNotes[s.id] = s.opinionNote;
+            }
+          });
+        }
+      } catch (e) {
+        console.error("Progress load error:", e);
+      }
+
+      if (!activeStoryId || !stories.some(s => s.id === activeStoryId)) {
+        activeStoryId = stories[0]?.id || null;
+      }
+
+      saveProfileProgressLocal();
+    }
+
+    function saveProfileProgressLocal() {
+      try {
+        localStorage.setItem(STORAGE_ACTIVE_PROFILE_KEY, activeProfileId);
+        localStorage.setItem(
+          getProfileProgressKey(activeProfileId),
+          JSON.stringify({
+            activeStoryId,
+            cardStates,
+            completedStories,
+            opinionNotes,
+            updatedAt: Date.now()
+          })
+        );
+      } catch (err) {
+        showToast("Browser storage quota warning.", "error");
+      }
+    }
+
+    window.switchProfile = async function (pid) {
+      if (pid === activeProfileId) {
+        toggleSidebar(false);
+        return;
+      }
+
+      saveProfileProgressLocal();
+      activeProfileId = pid;
+      focusedIndex = 0;
+      currentFilter = "all";
+      updateFilterPillsUI();
+
+      loadProfileProgress(activeProfileId);
+      renderStudyView();
+      renderLibraryView();
+      updateSidebarProfilesUI();
+
+      if (db && currentAuthUser && !currentAuthUser.isAnonymous) {
+        await syncProfileProgressToFirestore(activeProfileId);
+      }
+
+      toggleSidebar(false);
+      showToast(`Switched to ${profileNames[pid]}`, "info");
+    };
+
+    window.renameProfilePrompt = function (event, pid) {
+      event.stopPropagation();
+      const card = document.getElementById(`profile-card-${pid}`);
+      const nameEl = document.getElementById(`profile-name-${pid}`);
+      if (!card || !nameEl) return;
+
+      if (card.querySelector("input")) return;
+      const currentName = profileNames[pid];
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = currentName;
+      input.maxLength = 24;
+      input.className = "w-full rounded-lg bg-slate-900 border border-cyan-400 px-2 py-1 text-xs font-bold text-white outline-none";
+      input.onclick = (e) => e.stopPropagation();
+
+      const commitRename = () => {
+        const trimmed = input.value.trim();
+        if (trimmed) {
+          profileNames[pid] = trimmed;
+          localStorage.setItem(STORAGE_PROFILE_NAMES_KEY, JSON.stringify(profileNames));
+        }
+        updateSidebarProfilesUI();
+      };
+
+      input.onblur = commitRename;
+      input.onkeydown = (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commitRename();
+        } else if (e.key === "Escape") {
+          updateSidebarProfilesUI();
+        }
+      };
+
+      nameEl.replaceWith(input);
+      input.focus();
+      input.select();
+    };
+
+    function getCompletedCountForProfile(pid) {
+      if (pid === activeProfileId) {
+        return stories.filter(s => !!completedStories[s.id]).length;
+      }
+      try {
+        const raw = localStorage.getItem(getProfileProgressKey(pid));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const comp = parsed?.completedStories || {};
+          return stories.filter(s => !!comp[s.id]).length;
+        }
+      } catch (e) {}
+      return 0;
+    }
+
+    function updateSidebarProfilesUI() {
+      const headerProfileEl = document.getElementById("header-active-profile-name");
+      if (headerProfileEl) {
+        headerProfileEl.textContent = profileNames[activeProfileId] || "Profile 1";
+      }
+
+      ["profile_1", "profile_2"].forEach((pid) => {
+        const card = document.getElementById(`profile-card-${pid}`);
+        const metaEl = document.getElementById(`profile-meta-${pid}`);
+        if (!card || !metaEl) return;
+
+        const existingInput = card.querySelector("input");
+        if (existingInput) {
+          const p = document.createElement("p");
+          p.id = `profile-name-${pid}`;
+          p.className = "text-sm font-bold text-white truncate";
+          p.textContent = profileNames[pid];
+          existingInput.replaceWith(p);
+        } else {
+          const nameEl = document.getElementById(`profile-name-${pid}`);
+          if (nameEl) nameEl.textContent = profileNames[pid];
+        }
+
+        const doneCount = getCompletedCountForProfile(pid);
+        const totalCount = stories.length;
+        const isActive = pid === activeProfileId;
+
+        if (isActive) {
+          card.className = "p-3 rounded-xl border border-cyan-500/60 bg-cyan-950/25 cursor-pointer transition flex items-center justify-between gap-2";
+          metaEl.textContent = `● Active • ${doneCount}/${totalCount} completed`;
+          metaEl.className = "text-[11px] font-semibold text-cyan-300 truncate";
+        } else {
+          card.className = "p-3 rounded-xl border border-slate-800 bg-slate-950/80 hover:border-slate-700 cursor-pointer transition flex items-center justify-between gap-2";
+          metaEl.textContent = `Tap to switch • ${doneCount}/${totalCount} completed`;
+          metaEl.className = "text-[11px] text-slate-400 truncate";
+        }
+      });
+    }
+
+    function getActiveStory() {
+      return stories.find(s => s.id === activeStoryId) || stories[0];
+    }
+
+    function getStoryCardState(storyId, idx) {
+      if (!cardStates[storyId]) cardStates[storyId] = {};
+      if (!cardStates[storyId][idx]) {
+        cardStates[storyId][idx] = { revealed: false, status: "none", attempt: "" };
+      }
+      return cardStates[storyId][idx];
+    }
+
+    // =========================================================================
+    // STORY COMPLETION TOGGLE (INDEPENDENT OF SENTENCES MASTERED)
+    // =========================================================================
+    function isStoryCompleted(storyId) {
+      return !!completedStories[storyId];
+    }
+
+    window.toggleStoryCompleted = function (targetStoryId = null) {
+      const id = targetStoryId || getActiveStory()?.id;
+      if (!id) return;
+
+      const nextState = !completedStories[id];
+      if (nextState) {
+        completedStories[id] = true;
+      } else {
+        delete completedStories[id];
+      }
+
+      saveProfileProgressLocal();
+      updateSidebarProfilesUI();
+      renderStudyView();
+      renderLibraryView();
+      scheduleAutoSaveProgress();
+
+      const storyObj = stories.find(s => s.id === id);
+      const label = storyObj ? storyObj.title : "Story";
+      showToast(
+        nextState ? `Marked "${label}" as Completed ✓` : `Unmarked "${label}" as Completed`,
+        nextState ? "success" : "info"
+      );
+    };
+
+    // =========================================================================
+    // FIREBASE AUTH & AUTOMATIC FIRESTORE SYNC (SHARED STORIES + PROFILE PROGRESS)
+    // =========================================================================
+    function updateSidebarSyncBadge(status, noteText = "") {
+      const badge = document.getElementById("sidebar-sync-badge");
+      const noteEl = document.getElementById("sidebar-sync-note");
+      if (!badge) return;
+
+      if (status === "synced") {
+        badge.textContent = "● Auto-Synced";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35";
+        if (noteEl) noteEl.textContent = noteText || "Shared stories & each profile's progress save automatically to Firestore.";
+      } else if (status === "syncing") {
+        badge.textContent = "⏳ Saving...";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-500/35";
+      } else if (status === "error") {
+        badge.textContent = "⚠ Sync Issue";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-200 border border-rose-500/35";
+        if (noteEl && noteText) noteEl.textContent = noteText;
+      } else {
+        badge.textContent = "Local Ready";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-200 border border-amber-500/30";
+        if (noteEl) noteEl.textContent = noteText || "Sign in to automatically sync shared stories and each profile's progress to Firestore.";
+      }
+    }
+
+    async function initFirebaseAndAutoSync() {
+      try {
+        const existingApps = getApps();
+        for (const app of existingApps) {
+          await deleteApp(app);
+        }
+
+        firebaseAppInstance = initializeApp(firebaseConfig);
+        authInstance = getAuth(firebaseAppInstance);
+        db = getFirestore(firebaseAppInstance);
+
+        try {
+          await setPersistence(authInstance, browserLocalPersistence);
+        } catch (pErr) {
+          console.warn("Persistence note:", pErr.message);
+        }
+
+        authUnsubscribe = onAuthStateChanged(authInstance, async (user) => {
+          currentAuthUser = user || null;
+          updateAuthStatusUI(currentAuthUser);
+
+          if (currentAuthUser && !currentAuthUser.isAnonymous && db) {
+            await syncAllSharedStoriesToFirestore();
+            await syncProfileProgressToFirestore(activeProfileId);
+            startFirestoreListener();
+          } else {
+            if (firestoreUnsubscribe) {
+              firestoreUnsubscribe();
+              firestoreUnsubscribe = null;
+            }
+            updateSidebarSyncBadge("local");
+          }
+        });
+      } catch (err) {
+        console.error("Firebase init failed:", err);
+        updateSidebarSyncBadge("error", `Firebase init error: ${err.message}`);
+      }
+    }
+
+    function startFirestoreListener() {
+      if (!db || !currentAuthUser || currentAuthUser.isAnonymous) return;
+      if (firestoreUnsubscribe) {
+        firestoreUnsubscribe();
+        firestoreUnsubscribe = null;
+      }
+
+      const colRef = collection(db, FIRESTORE_COLLECTION);
+
+      firestoreUnsubscribe = onSnapshot(
+        colRef,
+        (snapshot) => {
+          updateSidebarSyncBadge("synced");
+
+          const sharedMap = new Map();
+          stories.forEach(s => sharedMap.set(s.id, s));
+          let foundCloudStory = false;
+
+          snapshot.forEach((docSnap) => {
+            const docId = docSnap.id;
+            const data = docSnap.data() || {};
+
+            // 1. Handle per-profile progress documents
+            if (docId.startsWith("profile_progress__") || data.docType === "profile_progress") {
+              const pid = data.profileId || docId.replace("profile_progress__", "");
+              if (pid === "profile_1" || pid === "profile_2") {
+                const incomingUpdated = data.updatedAt || 0;
+                let localUpdated = 0;
+                try {
+                  const localRaw = localStorage.getItem(getProfileProgressKey(pid));
+                  if (localRaw) localUpdated = JSON.parse(localRaw)?.updatedAt || 0;
+                } catch (e) {}
+
+                if (incomingUpdated >= localUpdated) {
+                  try {
+                    localStorage.setItem(
+                      getProfileProgressKey(pid),
+                      JSON.stringify({
+                        activeStoryId: data.activeStoryId || null,
+                        cardStates: data.cardStates || {},
+                        completedStories: data.completedStories || {},
+                        opinionNotes: data.opinionNotes || {},
+                        updatedAt: incomingUpdated
+                      })
+                    );
+                  } catch (e) {}
+
+                  if (pid === activeProfileId) {
+                    cardStates = data.cardStates || {};
+                    completedStories = data.completedStories || {};
+                    opinionNotes = data.opinionNotes || {};
+                    if (data.activeStoryId) activeStoryId = data.activeStoryId;
+                  }
+                }
+              }
+              return;
+            }
+
+            // 2. Handle shared story documents (new `shared__` + legacy `profile_1__` / `profile_2__`)
+            const cleanStoryId = data.storyId || docId.replace(/^(shared|profile_1|profile_2)__/, "");
+            if (cleanStoryId && data.title) {
+              foundCloudStory = true;
+              const existing = sharedMap.get(cleanStoryId);
+              if (!existing || (data.updatedAt || 0) >= (existing.updatedAt || 0)) {
+                sharedMap.set(cleanStoryId, {
+                  id: cleanStoryId,
+                  title: data.title,
+                  fullEnglish: data.fullEnglish || "",
+                  fullTelugu: data.fullTelugu || "",
+                  pairs: Array.isArray(data.pairs) ? data.pairs : [],
+                  opinionNote: data.opinionNote || "",
+                  updatedAt: data.updatedAt || 0
+                });
+              }
+            }
+          });
+
+          if (foundCloudStory && sharedMap.size > 0) {
+            stories = Array.from(sharedMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            if (!stories.some(s => s.id === activeStoryId)) {
+              activeStoryId = stories[0].id;
+            }
+            saveSharedStoriesLocal();
+            saveProfileProgressLocal();
+            renderStudyView();
+            renderLibraryView();
+            updateSidebarProfilesUI();
+          }
+        },
+        (error) => {
+          console.error("Firestore snapshot error:", error);
+          if (error.code === "permission-denied") {
+            updateSidebarSyncBadge("error", "Firestore rules blocked read/write. Check Firebase Console rules for request.auth != null.");
+            showToast("Firestore permission denied. Verify Firestore security rules.", "error");
+          } else {
+            updateSidebarSyncBadge("error", `Firestore error: ${error.message}`);
+          }
+        }
+      );
+    }
+
+    async function syncSharedStoryToFirestore(story) {
+      if (!db || !story) return;
+      if (!currentAuthUser || currentAuthUser.isAnonymous) return;
+
+      updateSidebarSyncBadge("syncing");
+      try {
+        const docId = `shared__${story.id}`;
+        const docRef = doc(db, FIRESTORE_COLLECTION, docId);
+        await setDoc(docRef, {
+          docType: "shared_story",
+          storyId: story.id,
+          title: story.title,
+          fullEnglish: story.fullEnglish || "",
+          fullTelugu: story.fullTelugu || "",
+          pairs: story.pairs || [],
+          updatedAt: story.updatedAt || Date.now()
+        }, { merge: true });
+        updateSidebarSyncBadge("synced");
+      } catch (err) {
+        console.error("Error writing shared story to Firestore:", err);
+        updateSidebarSyncBadge("error", `Save failed: ${err.message}`);
+        showToast(`Cloud save failed: ${err.message}`, "error");
+      }
+    }
+
+    async function syncAllSharedStoriesToFirestore() {
+      if (!db || !currentAuthUser || currentAuthUser.isAnonymous) return;
+      for (const s of stories) {
+        await syncSharedStoryToFirestore(s);
+      }
+    }
+
+    async function syncProfileProgressToFirestore(pid) {
+      if (!db || !currentAuthUser || currentAuthUser.isAnonymous) return;
+
+      let payload;
+      if (pid === activeProfileId) {
+        payload = {
+          docType: "profile_progress",
+          profileId: pid,
+          activeStoryId,
+          cardStates,
+          completedStories,
+          opinionNotes,
+          updatedAt: Date.now()
+        };
+      } else {
+        try {
+          const raw = localStorage.getItem(getProfileProgressKey(pid));
+          const parsed = raw ? JSON.parse(raw) : {};
+          payload = {
+            docType: "profile_progress",
+            profileId: pid,
+            activeStoryId: parsed.activeStoryId || null,
+            cardStates: parsed.cardStates || {},
+            completedStories: parsed.completedStories || {},
+            opinionNotes: parsed.opinionNotes || {},
+            updatedAt: parsed.updatedAt || Date.now()
+          };
+        } catch (e) {
+          return;
+        }
+      }
+
+      updateSidebarSyncBadge("syncing");
+      try {
+        const docRef = doc(db, FIRESTORE_COLLECTION, `profile_progress__${pid}`);
+        await setDoc(docRef, payload, { merge: true });
+        updateSidebarSyncBadge("synced");
+      } catch (err) {
+        console.error("Error writing profile progress to Firestore:", err);
+        updateSidebarSyncBadge("error", `Progress sync failed: ${err.message}`);
+      }
+    }
+
+    async function deleteSharedStoryFromFirestore(storyId) {
+      if (!db || !currentAuthUser || currentAuthUser.isAnonymous) return;
+      try {
+        await deleteDoc(doc(db, FIRESTORE_COLLECTION, `shared__${storyId}`));
+        // Clean up any legacy per-profile doc IDs if they exist
+        await deleteDoc(doc(db, FIRESTORE_COLLECTION, `profile_1__${storyId}`)).catch(() => {});
+        await deleteDoc(doc(db, FIRESTORE_COLLECTION, `profile_2__${storyId}`)).catch(() => {});
+        updateSidebarSyncBadge("synced");
+      } catch (err) {
+        console.error("Error deleting from Firestore:", err);
+        updateSidebarSyncBadge("error", `Delete sync failed: ${err.message}`);
+      }
+    }
+
+    function updateAuthStatusUI(user) {
+      const emailEl = document.getElementById("sidebar-auth-email");
+      const signInBtn = document.getElementById("sidebar-signin-btn");
+      const signOutBtn = document.getElementById("sidebar-signout-btn");
+
+      if (user && !user.isAnonymous) {
+        const emailText = user.email || "Signed In";
+        if (emailEl) emailEl.textContent = emailText;
+        if (signInBtn) signInBtn.classList.add("hidden");
+        if (signOutBtn) signOutBtn.classList.remove("hidden");
+      } else {
+        if (emailEl) emailEl.textContent = "Not signed in";
+        if (signInBtn) signInBtn.classList.remove("hidden");
+        if (signOutBtn) signOutBtn.classList.add("hidden");
+      }
+    }
+
+    window.openEmailLoginModal = function () {
+      toggleSidebar(false);
+      const errEl = document.getElementById("login-error-msg");
+      if (errEl) {
+        errEl.classList.add("hidden");
+        errEl.textContent = "";
+      }
+      if (currentAuthUser && currentAuthUser.email) {
+        document.getElementById("login-email-input").value = currentAuthUser.email;
+      }
+      document.getElementById("email-login-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("login-email-input")?.focus(), 50);
+    };
+
+    window.closeEmailLoginModal = function () {
+      document.getElementById("email-login-modal").classList.add("hidden");
+    };
+
+    window.togglePasswordVisibility = function () {
+      const input = document.getElementById("login-password-input");
+      const btn = document.getElementById("toggle-pass-vis-btn");
+      if (!input) return;
+      if (input.type === "password") {
+        input.type = "text";
+        if (btn) btn.textContent = "🙈";
+      } else {
+        input.type = "password";
+        if (btn) btn.textContent = "👁";
+      }
+    };
+
+    window.submitEmailLogin = async function (event) {
+      event.preventDefault();
+      const email = document.getElementById("login-email-input").value.trim();
+      const password = document.getElementById("login-password-input").value;
+      const errEl = document.getElementById("login-error-msg");
+      const submitBtn = document.getElementById("login-submit-btn");
+
+      if (!email || !password) return;
+
+      errEl.classList.add("hidden");
+      errEl.textContent = "";
+      const prevText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing In...";
+
+      try {
+        if (!authInstance || !db) {
+          await initFirebaseAndAutoSync();
+        }
+        await signInWithEmailAndPassword(authInstance, email, password);
+        document.getElementById("login-password-input").value = "";
+        closeEmailLoginModal();
+        showToast(`Signed in as ${email} • Auto-syncing!`, "success");
+      } catch (err) {
+        console.error("Email login error:", err);
+        const friendly = err.message
+          .replace("Firebase: ", "")
+          .replace(/\(auth\/.*\)\.?/, "")
+          .trim();
+        errEl.textContent = friendly || "Sign-in failed. Check email and password.";
+        errEl.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevText;
+      }
+    };
+
+    window.logoutEmailAuth = async function () {
+      try {
+        if (authInstance && currentAuthUser) {
+          await signOut(authInstance);
+          toggleSidebar(false);
+          showToast("Signed out.", "info");
+        }
+      } catch (err) {
+        console.error("Sign-out error:", err);
+        showToast("Could not sign out.", "error");
+      }
+    };
+
+    // =========================================================================
+    // NAVIGATION TABS (MOBILE BOTTOM BAR + DESKTOP TOP PILLS — 3 TABS)
+    // =========================================================================
+    window.switchTab = function (tabName) {
+      const tabs = ["study", "builder", "library"];
+      tabs.forEach((t) => {
+        const section = document.getElementById(`view-${t}`);
+        const deskBtn = document.getElementById(`desk-tab-${t}`);
+        const mobBtn = document.getElementById(`mob-tab-${t}`);
+
+        if (t === tabName) {
+          section.classList.remove("hidden");
+          if (deskBtn) {
+            deskBtn.className = "desk-tab touch-target flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md shadow-cyan-500/20";
+          }
+          if (mobBtn) {
+            mobBtn.className = "mob-tab touch-target flex flex-col items-center justify-center py-1.5 rounded-xl text-white bg-gradient-to-t from-cyan-500/25 to-indigo-600/25 border border-violet-500/40";
+          }
+        } else {
+          section.classList.add("hidden");
+          if (deskBtn) {
+            deskBtn.className = "desk-tab touch-target flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800";
+          }
+          if (mobBtn) {
+            mobBtn.className = "mob-tab touch-target flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white";
+          }
+        }
+      });
+
+      if (tabName === "library") renderLibraryView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // =========================================================================
+    // STEP 1 & STEP 2: RENDER STUDY WORKSPACE
+    // =========================================================================
+    function renderStudyView() {
+      const story = getActiveStory();
+      if (!story) return;
+
+      document.getElementById("study-story-title").textContent = story.title;
+      document.getElementById("study-sentence-count-badge").textContent = `${story.pairs.length} Sentence${story.pairs.length === 1 ? "" : "s"}`;
+      document.getElementById("display-full-telugu").textContent = story.fullTelugu || "(No full Telugu story provided)";
+      document.getElementById("display-full-english").textContent = story.fullEnglish || "(No full English story provided)";
+
+      // Render Story Completed Sign & Toggle Button
+      const completed = isStoryCompleted(story.id);
+      const completedBadge = document.getElementById("study-completed-badge");
+      const completeBtn = document.getElementById("study-complete-toggle-btn");
+      const headerCard = document.getElementById("study-header-card");
+
+      if (completed) {
+        completedBadge?.classList.remove("hidden");
+        if (completeBtn) {
+          completeBtn.textContent = "✓ Completed";
+          completeBtn.className = "touch-target flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25 transition";
+        }
+        if (headerCard) {
+          headerCard.classList.remove("border-slate-800");
+          headerCard.classList.add("border-emerald-500/50");
+        }
+      } else {
+        completedBadge?.classList.add("hidden");
+        if (completeBtn) {
+          completeBtn.textContent = "✓ Mark Completed";
+          completeBtn.className = "touch-target flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition";
+        }
+        if (headerCard) {
+          headerCard.classList.add("border-slate-800");
+          headerCard.classList.remove("border-emerald-500/50");
+        }
+      }
+
+      const scratchpad = document.getElementById("opinion-scratchpad");
+      scratchpad.value = opinionNotes[story.id] ?? story.opinionNote ?? "";
+      updateOpinionWordCount();
+
+      document.getElementById("desk-lib-count").textContent = stories.length;
+      renderRecallCards();
+      updateMasteryProgress();
+    }
+
+    window.renderRecallCards = function () {
+      const story = getActiveStory();
+      const grid = document.getElementById("recall-cards-grid");
+      const showAttemptBox = document.getElementById("toggle-attempt-box").checked;
+      grid.innerHTML = "";
+
+      if (!story.pairs || story.pairs.length === 0) {
+        grid.innerHTML = `
+          <div class="p-8 rounded-2xl bg-[#0f1626] border border-dashed border-slate-700 text-center space-y-3">
+            <p class="text-slate-200 font-bold">No broken-down sentences added yet for this story.</p>
+            <button onclick="editCurrentStory()" class="touch-target px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
+              + Add Small Sentences
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      let visibleCount = 0;
+
+      story.pairs.forEach((pair, idx) => {
+        const st = getStoryCardState(story.id, idx);
+
+        // Apply active filter
+        if (currentFilter === "unrevealed" && st.revealed) return;
+        if (currentFilter === "practice" && st.status !== "practice") return;
+        if (currentFilter === "mastered" && st.status !== "mastered") return;
+
+        visibleCount++;
+        const isFocused = focusedIndex === idx;
+
+        let statusClass = "";
+        if (st.status === "mastered") statusClass = "recall-card-mastered";
+        else if (st.status === "practice") statusClass = "recall-card-practice";
+
+        const card = document.createElement("div");
+        card.id = `recall-card-${idx}`;
+        card.className = `recall-card ${statusClass} ${isFocused ? "recall-card-focused" : ""} p-4 sm:p-6 cursor-pointer select-none`;
+
+        card.onclick = (e) => {
+          if (e.target.closest("button") || e.target.closest("input")) return;
+          focusedIndex = idx;
+          toggleCardReveal(idx);
+        };
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-500/20 text-rose-200 border border-rose-500/35">
+                #${idx + 1}
+              </span>
+              ${st.status === "mastered" ? `
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  ★ Mastered
+                </span>
+              ` : ""}
+              ${st.status === "practice" ? `
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-200 border border-amber-500/40">
+                  ↻ Practice Again
+                </span>
+              ` : ""}
+            </div>
+
+            <button type="button" onclick="toggleCardReveal(${idx})"
+              class="touch-target px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${st.revealed ? "bg-slate-800 text-slate-200 hover:bg-slate-700" : "bg-cyan-500/20 text-cyan-200 border border-cyan-500/30 hover:bg-cyan-600/35"}">
+              ${st.revealed ? "Hide English" : "Reveal English"}
+            </button>
+          </div>
+
+          <!-- Small Telugu Sentence -->
+          <div class="mt-3.5">
+            <p class="telugu-text text-xl sm:text-2xl font-semibold text-white leading-relaxed">
+              ${escapeHTML(pair.telugu)}
+            </p>
+          </div>
+
+          <!-- Optional Self-Check Attempt Input -->
+          <div class="${showAttemptBox ? "mt-4" : "hidden"}">
+            <input type="text"
+              value="${escapeAttr(st.attempt)}"
+              oninput="updateCardAttempt(${idx}, this.value)"
+              onkeydown="if(event.key === 'Enter'){ toggleCardReveal(${idx}); }"
+              placeholder="Type your English translation before tapping..."
+              class="w-full rounded-xl bg-slate-950/90 border border-slate-800 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none select-text transition" />
+          </div>
+
+          <!-- Revealed English Translation Panel -->
+          ${st.revealed ? `
+            <div class="mt-4 pt-4 border-t border-slate-800/80 animate-fade-in">
+              <div class="rounded-xl p-4 bg-gradient-to-r from-cyan-500/15 via-indigo-500/10 to-emerald-500/15 border border-cyan-400/30 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">
+                    English Translation
+                  </span>
+                  <button type="button" onclick="speakSentenceByIndex(${idx}, this)"
+                    class="px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500/25 hover:bg-cyan-500/40 text-white border border-cyan-400/40 transition flex items-center gap-1.5">
+                    <span>🔊 Pronounce</span>
+                  </button>
+                </div>
+
+                <p class="text-base sm:text-lg font-semibold text-white leading-relaxed select-text">
+                  ${escapeHTML(pair.english)}
+                </p>
+
+                <!-- Self-Rating Controls -->
+                <div class="pt-2 flex flex-wrap items-center justify-end gap-2">
+                  <button type="button" onclick="setCardStatus(${idx}, 'practice')"
+                    class="touch-target px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${st.status === "practice" ? "bg-rose-600 text-white shadow-md shadow-rose-500/25" : "bg-[#0f1626] hover:bg-slate-800 text-rose-200 border border-rose-500/35"}">
+                    ↻ Practice Again
+                  </button>
+                  <button type="button" onclick="setCardStatus(${idx}, 'mastered')"
+                    class="touch-target px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${st.status === "mastered" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/30" : "bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40"}">
+                    ★ Mastered
+                  </button>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+        `;
+
+        grid.appendChild(card);
+      });
+
+      if (visibleCount === 0) {
+        grid.innerHTML = `
+          <div class="p-8 rounded-2xl bg-[#0f1626] border border-slate-800 text-center space-y-3">
+            <p class="text-sm text-slate-300">No sentences match the <strong>${currentFilter}</strong> filter right now.</p>
+            <button onclick="setCardFilter('all')" class="touch-target px-4 py-2 rounded-xl text-xs font-bold bg-cyan-600 text-white">
+              Show All Sentences
+            </button>
+          </div>
+        `;
+      }
+    };
+
+    window.toggleCardReveal = function (idx) {
+      const story = getActiveStory();
+      const st = getStoryCardState(story.id, idx);
+      st.revealed = !st.revealed;
+      renderRecallCards();
+    };
+
+    let cardProgressDebounce = null;
+    function scheduleAutoSaveProgress() {
+      saveProfileProgressLocal();
+      clearTimeout(cardProgressDebounce);
+      cardProgressDebounce = setTimeout(() => {
+        syncProfileProgressToFirestore(activeProfileId);
+      }, 600);
+    }
+
+    window.setCardStatus = function (idx, newStatus) {
+      const story = getActiveStory();
+      const st = getStoryCardState(story.id, idx);
+      st.status = st.status === newStatus ? "none" : newStatus;
+      updateMasteryProgress();
+      renderRecallCards();
+      scheduleAutoSaveProgress();
+    };
+
+    window.updateCardAttempt = function (idx, value) {
+      const story = getActiveStory();
+      const st = getStoryCardState(story.id, idx);
+      st.attempt = value;
+      scheduleAutoSaveProgress();
+    };
+
+    window.revealAllCards = function () {
+      const story = getActiveStory();
+      story.pairs.forEach((_, idx) => {
+        getStoryCardState(story.id, idx).revealed = true;
+      });
+      renderRecallCards();
+    };
+
+    window.resetAllSentenceStates = function () {
+      const story = getActiveStory();
+      cardStates[story.id] = {};
+      focusedIndex = 0;
+      currentFilter = "all";
+      updateFilterPillsUI();
+      updateMasteryProgress();
+      renderRecallCards();
+      scheduleAutoSaveProgress();
+      showToast("All cards reset for fresh practice!", "info");
+    };
+
+    window.setCardFilter = function (filter) {
+      currentFilter = filter;
+      updateFilterPillsUI();
+      renderRecallCards();
+    };
+
+    function updateFilterPillsUI() {
+      ["all", "unrevealed", "practice", "mastered"].forEach((f) => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === currentFilter) {
+          btn.className = "filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-gradient-to-r from-cyan-500 to-indigo-600 text-white";
+        } else {
+          btn.className = "filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white";
+        }
+      });
+    }
+
+    function updateMasteryProgress() {
+      const story = getActiveStory();
+      const total = story.pairs.length;
+      let mastered = 0;
+      for (let i = 0; i < total; i++) {
+        if (getStoryCardState(story.id, i).status === "mastered") mastered++;
+      }
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      document.getElementById("progress-label").textContent = `${mastered} / ${total} Mastered`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    window.toggleLayoutColumns = function () {
+      isTwoColDesktop = !isTwoColDesktop;
+      const grid = document.getElementById("recall-cards-grid");
+      grid.className = isTwoColDesktop ? "grid grid-cols-1 lg:grid-cols-2 gap-4" : "grid grid-cols-1 gap-4";
+    };
+
+    // Full Story Mode Controls
+    window.setFullStoryMode = function (mode) {
+      fullStoryMode = mode;
+      const pTelugu = document.getElementById("panel-full-telugu");
+      const pEnglish = document.getElementById("panel-full-english");
+      const cols = document.getElementById("full-story-columns");
+
+      ["both", "telugu", "english"].forEach((m) => {
+        const btn = document.getElementById(`story-mode-${m}`);
+        if (m === mode) {
+          btn.className = "flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition bg-gradient-to-r from-cyan-500 to-indigo-600 text-white";
+        } else {
+          btn.className = "flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
+        }
+      });
+
+      if (mode === "both") {
+        pTelugu.classList.remove("hidden");
+        pEnglish.classList.remove("hidden");
+        cols.className = "grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5";
+      } else if (mode === "telugu") {
+        pTelugu.classList.remove("hidden");
+        pEnglish.classList.add("hidden");
+        cols.className = "grid grid-cols-1 gap-4 sm:gap-5";
+      } else {
+        pTelugu.classList.add("hidden");
+        pEnglish.classList.remove("hidden");
+        cols.className = "grid grid-cols-1 gap-4 sm:gap-5";
+      }
+    };
+
+    window.toggleCollapseFullStory = function () {
+      isFullStoryCollapsed = !isFullStoryCollapsed;
+      const wrapper = document.getElementById("full-story-wrapper");
+      const btn = document.getElementById("toggle-full-story-btn");
+      if (isFullStoryCollapsed) {
+        wrapper.classList.add("hidden");
+        btn.textContent = "Expand";
+      } else {
+        wrapper.classList.remove("hidden");
+        btn.textContent = "Collapse";
+      }
+    };
+
+    // =========================================================================
+    // WEB SPEECH API (ENGLISH PRONUNCIATION + PAUSE/RESUME)
+    // =========================================================================
+    let isFullStoryPlaying = false;
+    let isFullStoryPaused = false;
+
+    function resetFullStoryListenUI() {
+      isFullStoryPlaying = false;
+      isFullStoryPaused = false;
+      const listenBtn = document.getElementById("full-story-listen-btn");
+      const stopBtn = document.getElementById("full-story-stop-btn");
+      if (listenBtn) {
+        listenBtn.innerHTML = "<span>🔊 Listen</span>";
+        listenBtn.classList.remove("ring-2", "ring-amber-400");
+      }
+      if (stopBtn) {
+        stopBtn.classList.add("hidden");
+      }
+    }
+
+    window.stopAllSpeech = function () {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      resetFullStoryListenUI();
+    };
+
+    window.setSpeechRate = function (rate) {
+      speechRate = rate;
+      [0.75, 1, 1.15].forEach((r) => {
+        const btn = document.getElementById(`rate-${r}`);
+        if (r === rate) {
+          btn.className = "rate-btn px-1.5 py-0.5 rounded-full font-bold bg-cyan-600 text-white";
+        } else {
+          btn.className = "rate-btn px-1.5 py-0.5 rounded-full font-bold text-slate-400 hover:text-white";
+        }
+      });
+    };
+
+    window.toggleFullStorySpeech = function (btnEl) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis is not supported in this browser.", "error");
+        return;
+      }
+
+      if (isFullStoryPlaying && !isFullStoryPaused) {
+        window.speechSynthesis.pause();
+        isFullStoryPaused = true;
+        btnEl.innerHTML = "<span>▶ Resume</span>";
+        return;
+      }
+
+      if (isFullStoryPlaying && isFullStoryPaused) {
+        window.speechSynthesis.resume();
+        isFullStoryPaused = false;
+        btnEl.innerHTML = "<span>⏸ Pause</span>";
+        return;
+      }
+
+      const text = document.getElementById("display-full-english").textContent.trim();
+      if (!text) return;
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = speechRate;
+
+      isFullStoryPlaying = true;
+      isFullStoryPaused = false;
+      btnEl.innerHTML = "<span>⏸ Pause</span>";
+      btnEl.classList.add("ring-2", "ring-amber-400");
+      document.getElementById("full-story-stop-btn")?.classList.remove("hidden");
+
+      utterance.onend = () => resetFullStoryListenUI();
+      utterance.onerror = () => resetFullStoryListenUI();
+
+      window.speechSynthesis.speak(utterance);
+    };
+
+    window.speakSentenceByIndex = function (idx, btnEl = null) {
+      const story = getActiveStory();
+      if (!story || !story.pairs || !story.pairs[idx]) return;
+      speakEnglishText(story.pairs[idx].english, btnEl);
+    };
+
+    window.speakEnglishText = function (text, btnEl = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis is not supported in this browser.", "error");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      resetFullStoryListenUI();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = speechRate;
+      if (btnEl) {
+        btnEl.classList.add("ring-2", "ring-amber-400");
+        utterance.onend = () => btnEl.classList.remove("ring-2", "ring-amber-400");
+        utterance.onerror = () => btnEl.classList.remove("ring-2", "ring-amber-400");
+      }
+      window.speechSynthesis.speak(utterance);
+    };
+
+    // =========================================================================
+    // STEP 3: OPINION SCRATCHPAD & SPEAKING TIMER
+    // =========================================================================
+    window.onOpinionChanged = function () {
+      const story = getActiveStory();
+      if (!story) return;
+      const text = document.getElementById("opinion-scratchpad").value;
+      opinionNotes[story.id] = text;
+      updateOpinionWordCount();
+      scheduleAutoSaveProgress();
+    };
+
+    function updateOpinionWordCount() {
+      const text = document.getElementById("opinion-scratchpad").value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById("opinion-word-counter").textContent = `${words} word${words === 1 ? "" : "s"}`;
+    }
+
+    window.setTimerMode = function (mode) {
+      timerMode = mode;
+      ["stopwatch", "1min", "2min"].forEach((m) => {
+        const btn = document.getElementById(`tmode-${m}`);
+        if (m === mode) {
+          btn.className = "px-2 py-1 rounded-lg bg-cyan-600 text-white";
+        } else {
+          btn.className = "px-2 py-1 rounded-lg text-slate-400 hover:text-white";
+        }
+      });
+      resetSpeakingTimer();
+    };
+
+    window.toggleSpeakingTimer = function () {
+      const btn = document.getElementById("speaking-timer-btn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Resume";
+      } else {
+        timerInterval = setInterval(() => {
+          if (timerMode === "stopwatch") {
+            timerSeconds++;
+          } else {
+            timerSeconds--;
+            if (timerSeconds <= 0) {
+              timerSeconds = 0;
+              clearInterval(timerInterval);
+              timerInterval = null;
+              btn.textContent = "Start";
+              showToast("Time's up! Great speaking practice!", "success");
+            }
+          }
+          renderTimerDigits();
+        }, 1000);
+        btn.textContent = "Pause";
+      }
+    };
+
+    window.resetSpeakingTimer = function () {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = timerMode === "1min" ? 60 : timerMode === "2min" ? 120 : 0;
+      renderTimerDigits();
+      document.getElementById("speaking-timer-btn").textContent = "Start";
+    };
+
+    function renderTimerDigits() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("speaking-timer-display").textContent = `${m}:${s}`;
+    }
+
+    // =========================================================================
+    // TAB 2: ADD / EDIT STORY & SMART BULK SENTENCE FRAMER (SHARED ACROSS PROFILES)
+    // =========================================================================
+    window.openNewStoryForm = function () {
+      document.getElementById("form-story-id").value = "";
+      document.getElementById("form-story-title").value = "";
+      document.getElementById("form-full-english").value = "";
+      document.getElementById("form-full-telugu").value = "";
+      document.getElementById("bulk-telugu-input").value = "";
+      document.getElementById("bulk-english-input").value = "";
+
+      const container = document.getElementById("builder-rows-container");
+      container.innerHTML = "";
+      appendPairRow("", "");
+      appendPairRow("", "");
+      appendPairRow("", "");
+      setBuilderInputMode("rows");
+      switchTab("builder");
+    };
+
+    window.editCurrentStory = function () {
+      const story = getActiveStory();
+      document.getElementById("form-story-id").value = story.id;
+      document.getElementById("form-story-title").value = story.title;
+      document.getElementById("form-full-english").value = story.fullEnglish;
+      document.getElementById("form-full-telugu").value = story.fullTelugu;
+
+      const container = document.getElementById("builder-rows-container");
+      container.innerHTML = "";
+      (story.pairs || []).forEach((p) => appendPairRow(p.telugu, p.english));
+      if (!story.pairs || story.pairs.length === 0) appendPairRow("", "");
+
+      document.getElementById("bulk-telugu-input").value = (story.pairs || []).map(p => p.telugu).join("\n");
+      document.getElementById("bulk-english-input").value = (story.pairs || []).map(p => p.english).join("\n");
+
+      setBuilderInputMode("rows");
+      switchTab("builder");
+    };
+
+    window.appendPairRow = function (teluguVal = "", englishVal = "") {
+      const container = document.getElementById("builder-rows-container");
+      const row = document.createElement("div");
+      row.className = "builder-pair-row grid grid-cols-1 md:grid-cols-12 gap-2.5 p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 items-center";
+
+      row.innerHTML = `
+        <div class="md:col-span-1 flex items-center justify-between md:justify-center">
+          <span class="row-index-badge px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-xs font-extrabold">#1</span>
+          <div class="flex md:hidden items-center gap-1">
+            <button type="button" onclick="movePairRow(this, -1)" class="p-1.5 rounded-lg bg-slate-800 text-rose-200 text-xs">↑</button>
+            <button type="button" onclick="movePairRow(this, 1)" class="p-1.5 rounded-lg bg-slate-800 text-rose-200 text-xs">↓</button>
+            <button type="button" onclick="deletePairRow(this)" class="p-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs">✕</button>
+          </div>
+        </div>
+        <div class="md:col-span-5">
+          <input type="text" value="${escapeAttr(teluguVal)}" placeholder="Small Telugu sentence..."
+            class="row-telugu-val telugu-text w-full rounded-xl bg-[#0f1626] border border-slate-800 focus:border-amber-500 px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div class="md:col-span-5">
+          <input type="text" value="${escapeAttr(englishVal)}" placeholder="Matching English translation..."
+            class="row-english-val w-full rounded-xl bg-[#0f1626] border border-slate-800 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div class="hidden md:flex md:col-span-1 items-center justify-center gap-1">
+          <button type="button" onclick="movePairRow(this, -1)" title="Move up" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">↑</button>
+          <button type="button" onclick="movePairRow(this, 1)" title="Move down" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">↓</button>
+          <button type="button" onclick="deletePairRow(this)" title="Remove" class="p-1.5 rounded-lg text-rose-300/70 hover:text-rose-200 hover:bg-rose-500/20">✕</button>
+        </div>
+      `;
+      container.appendChild(row);
+      renumberBuilderRows();
+    };
+
+    window.movePairRow = function (btn, direction) {
+      const row = btn.closest(".builder-pair-row");
+      const container = document.getElementById("builder-rows-container");
+      if (direction === -1 && row.previousElementSibling) {
+        container.insertBefore(row, row.previousElementSibling);
+      } else if (direction === 1 && row.nextElementSibling) {
+        container.insertBefore(row.nextElementSibling, row);
+      }
+      renumberBuilderRows();
+    };
+
+    window.deletePairRow = function (btn) {
+      btn.closest(".builder-pair-row")?.remove();
+      renumberBuilderRows();
+    };
+
+    function renumberBuilderRows() {
+      document.querySelectorAll("#builder-rows-container .row-index-badge").forEach((el, idx) => {
+        el.textContent = `#${idx + 1}`;
+      });
+    }
+
+    window.setBuilderInputMode = function (mode) {
+      const rowsBox = document.getElementById("builder-mode-rows");
+      const bulkBox = document.getElementById("builder-mode-bulk");
+      const rowsBtn = document.getElementById("bmode-rows-btn");
+      const bulkBtn = document.getElementById("bmode-bulk-btn");
+
+      if (mode === "rows") {
+        rowsBox.classList.remove("hidden");
+        bulkBox.classList.add("hidden");
+        rowsBtn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition";
+        bulkBtn.className = "px-3.5 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+      } else {
+        rowsBox.classList.add("hidden");
+        bulkBox.classList.remove("hidden");
+        bulkBtn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white transition";
+        rowsBtn.className = "px-3.5 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+      }
+    };
+
+    window.convertBulkPasteToRows = function () {
+      const tLines = document.getElementById("bulk-telugu-input").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const eLines = document.getElementById("bulk-english-input").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const total = Math.max(tLines.length, eLines.length);
+
+      if (total === 0) {
+        showToast("Please paste at least one Telugu and English line.", "error");
+        return;
+      }
+
+      const container = document.getElementById("builder-rows-container");
+      container.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        appendPairRow(tLines[i] || "", eLines[i] || "");
+      }
+      setBuilderInputMode("rows");
+      showToast(`Generated ${total} sentence cards!`, "success");
+    };
+
+    // =========================================================================
+    // AUTO-TRANSLATE & SMART SHORT-CHUNK SPLIT (PUNCTUATION + CONJUNCTIONS)
+    // =========================================================================
+    function splitIntoSentences(text) {
+      const protectedText = text
+        .replace(/\b(Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./gi, "$1<DOT>");
+
+      const rawMatches = protectedText.match(/[^.!?]+(?:[.!?]+["'”’\)\]]*)?/g) || [];
+      return rawMatches
+        .map(s => s.replace(/<DOT>/g, ".").trim())
+        .filter(Boolean);
+    }
+
+    function splitSentenceIntoShortChunks(sentence) {
+      const cleaned = sentence.trim();
+      if (!cleaned) return [];
+
+      const semiParts = cleaned.split(/(?<=;)\s+/g).map(p => p.trim()).filter(Boolean);
+      const chunks = [];
+
+      const conjPattern = /(,\s+(?:and|but|so|because|while|when|although|though|since|yet|or|as)\b)/gi;
+
+      for (const part of semiParts) {
+        const marked = part.replace(conjPattern, "<SPLIT>$1");
+        const rawChunks = marked.split("<SPLIT>").map(c => c.trim()).filter(Boolean);
+
+        for (const rc of rawChunks) {
+          const wordCount = rc.split(/\s+/).filter(Boolean).length;
+          if (chunks.length > 0 && wordCount <= 2) {
+            chunks[chunks.length - 1] = `${chunks[chunks.length - 1]} ${rc}`.trim();
+          } else {
+            chunks.push(rc);
+          }
+        }
+      }
+
+      return chunks;
+    }
+
+    function buildEnglishSegments(fullEnglish, mode) {
+      const paragraphs = fullEnglish
+        .split(/\n+/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      const segments = [];
+      for (const para of paragraphs) {
+        const sentences = splitIntoSentences(para);
+        for (const sent of sentences) {
+          if (mode === "chunk") {
+            segments.push(...splitSentenceIntoShortChunks(sent));
+          } else {
+            segments.push(sent);
+          }
+        }
+      }
+      return segments;
+    }
+
+    async function translateEnglishToTelugu(text) {
+      const trimmed = (text || "").trim();
+      if (!trimmed) return "";
+
+      const maxChars = 1400;
+      const blocks = [];
+      let currentBlock = "";
+
+      for (const line of trimmed.split("\n")) {
+        if ((currentBlock + "\n" + line).length > maxChars && currentBlock.length > 0) {
+          blocks.push(currentBlock);
+          currentBlock = line;
+        } else {
+          currentBlock = currentBlock ? `${currentBlock}\n${line}` : line;
+        }
+      }
+      if (currentBlock) blocks.push(currentBlock);
+
+      const translatedBlocks = [];
+      for (const block of blocks) {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=te&dt=t&q=${encodeURIComponent(block)}`;
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`Translation HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        const piece = Array.isArray(data?.[0])
+          ? data[0].map(item => (Array.isArray(item) && item[0] ? item[0] : "")).join("")
+          : "";
+        if (!piece) {
+          throw new Error("Empty translation response");
+        }
+        translatedBlocks.push(piece);
+      }
+
+      return translatedBlocks.join("\n");
+    }
+
+    window.autoTranslateAndSplitEnglish = async function () {
+      const englishEl = document.getElementById("form-full-english");
+      const teluguEl = document.getElementById("form-full-telugu");
+      const mode = document.getElementById("auto-split-mode").value;
+      const btn = document.getElementById("auto-translate-split-btn");
+
+      const fullEnglish = englishEl.value.trim();
+      if (!fullEnglish) {
+        showToast("Please paste the Full English Story first.", "error");
+        return;
+      }
+
+      const segments = buildEnglishSegments(fullEnglish, mode);
+      if (segments.length === 0) {
+        showToast("Could not detect sentences to split.", "error");
+        return;
+      }
+
+      const originalBtnHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = "<span>⏳ Translating...</span>";
+
+      try {
+        const fullTelugu = await translateEnglishToTelugu(fullEnglish);
+        if (fullTelugu) {
+          teluguEl.value = fullTelugu;
+        }
+
+        const teluguSegments = [];
+        for (let i = 0; i < segments.length; i++) {
+          btn.innerHTML = `<span>⏳ Translating ${i + 1}/${segments.length}...</span>`;
+          const tSeg = await translateEnglishToTelugu(segments[i]);
+          teluguSegments.push(tSeg || "(Telugu translation missing)");
+          if (i < segments.length - 1) {
+            await new Promise(resolve => setTimeout(resolve, 140));
+          }
+        }
+
+        const container = document.getElementById("builder-rows-container");
+        container.innerHTML = "";
+        for (let i = 0; i < segments.length; i++) {
+          appendPairRow(teluguSegments[i], segments[i]);
+        }
+
+        document.getElementById("bulk-telugu-input").value = teluguSegments.join("\n");
+        document.getElementById("bulk-english-input").value = segments.join("\n");
+        setBuilderInputMode("rows");
+
+        showToast(`Created ${segments.length} Telugu → English cards! Review & save.`, "success");
+      } catch (err) {
+        console.error("Auto-translate error:", err);
+        showToast("Auto-translate failed (check internet or rate limit). You can paste manually anytime.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalBtnHTML;
+      }
+    };
+
+    window.saveStoryForm = async function () {
+      const id = document.getElementById("form-story-id").value.trim();
+      const title = document.getElementById("form-story-title").value.trim();
+      const fullEnglish = document.getElementById("form-full-english").value.trim();
+      const fullTelugu = document.getElementById("form-full-telugu").value.trim();
+
+      if (!title) {
+        showToast("Please enter a Story Title.", "error");
+        return;
+      }
+
+      const pairs = [];
+      document.querySelectorAll("#builder-rows-container .builder-pair-row").forEach((row) => {
+        const telugu = row.querySelector(".row-telugu-val").value.trim();
+        const english = row.querySelector(".row-english-val").value.trim();
+        if (telugu || english) {
+          pairs.push({
+            telugu: telugu || "(Telugu sentence missing)",
+            english: english || "(English translation missing)"
+          });
+        }
+      });
+
+      if (pairs.length === 0) {
+        showToast("Please add at least one small Telugu → English sentence pair.", "error");
+        return;
+      }
+
+      let savedStory;
+      if (id) {
+        const idx = stories.findIndex(s => s.id === id);
+        if (idx !== -1) {
+          stories[idx] = {
+            ...stories[idx],
+            title,
+            fullEnglish,
+            fullTelugu,
+            pairs,
+            updatedAt: Date.now()
+          };
+          savedStory = stories[idx];
+          activeStoryId = id;
+        }
+      } else {
+        savedStory = {
+          id: "story_" + Date.now(),
+          title,
+          fullEnglish,
+          fullTelugu,
+          pairs,
+          opinionNote: "",
+          updatedAt: Date.now()
+        };
+        stories.unshift(savedStory);
+        activeStoryId = savedStory.id;
+      }
+
+      focusedIndex = 0;
+      saveSharedStoriesLocal();
+      saveProfileProgressLocal();
+      updateSidebarProfilesUI();
+      await syncSharedStoryToFirestore(savedStory);
+      await syncProfileProgressToFirestore(activeProfileId);
+      renderStudyView();
+      renderLibraryView();
+      switchTab("study");
+      showToast("Story saved across all profiles!", "success");
+    };
+
+    // =========================================================================
+    // TAB 3: LIBRARY (WITH COMPLETED SIGN & TOGGLE) & JSON BACKUP
+    // =========================================================================
+    window.setLibraryFilter = function (filter) {
+      currentLibraryFilter = filter;
+      ["all", "completed", "pending"].forEach((f) => {
+        const btn = document.getElementById(`lib-filter-${f}`);
+        if (!btn) return;
+        if (f === filter) {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-gradient-to-r from-cyan-500 to-indigo-600 text-white";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white";
+        }
+      });
+      renderLibraryView();
+    };
+
+    function renderLibraryView() {
+      const grid = document.getElementById("library-cards-grid");
+      grid.innerHTML = "";
+      document.getElementById("desk-lib-count").textContent = stories.length;
+
+      let shownCount = 0;
+
+      stories.forEach((story) => {
+        const isCurrent = story.id === activeStoryId;
+        const isDone = isStoryCompleted(story.id);
+
+        if (currentLibraryFilter === "completed" && !isDone) return;
+        if (currentLibraryFilter === "pending" && isDone) return;
+
+        shownCount++;
+        const card = document.createElement("div");
+
+        let cardSurface = "bg-slate-950/85 border-slate-800 hover:border-slate-700";
+        if (isDone && isCurrent) {
+          cardSurface = "bg-emerald-950/20 border-emerald-500/60 shadow-lg shadow-emerald-500/10";
+        } else if (isDone) {
+          cardSurface = "bg-emerald-950/15 border-emerald-500/45 hover:border-emerald-400/70";
+        } else if (isCurrent) {
+          cardSurface = "bg-cyan-950/20 border-cyan-500/50 shadow-lg shadow-cyan-500/10";
+        }
+
+        card.className = `p-5 rounded-2xl border transition flex flex-col justify-between gap-4 ${cardSurface}`;
+
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isCurrent ? "bg-violet-500/20 text-cyan-200 border border-cyan-500/30" : "bg-slate-800 text-slate-400"}">
+                  ${isCurrent ? "● Active" : `${story.pairs.length} Sentences`}
+                </span>
+                ${isDone ? `
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/45">
+                    ✓ Completed
+                  </span>
+                ` : ""}
+              </div>
+
+              <button onclick="deleteStoryById('${story.id}')" class="text-xs font-semibold text-rose-300/60 hover:text-rose-300 transition">
+                Delete
+              </button>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">${escapeHTML(story.title)}</h3>
+            <p class="telugu-text text-xs text-slate-400 line-clamp-2">${escapeHTML(story.fullTelugu || "")}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
+            <button onclick="selectStoryToStudy('${story.id}')"
+              class="touch-target flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white transition">
+              Practice Story
+            </button>
+            <button onclick="toggleStoryCompleted('${story.id}')"
+              title="Toggle Completed Status"
+              class="touch-target px-3 py-2 rounded-xl text-xs font-extrabold transition ${isDone ? "bg-emerald-500 text-slate-950 shadow-sm" : "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35"}">
+              ${isDone ? "✓ Done" : "✓ Mark Done"}
+            </button>
+            <button onclick="selectStoryToEdit('${story.id}')"
+              class="touch-target px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+              Edit
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 p-8 rounded-2xl bg-slate-950/80 border border-slate-800 text-center space-y-3">
+            <p class="text-sm text-slate-300">No stories in this category for <strong>${escapeHTML(profileNames[activeProfileId])}</strong> yet.</p>
+            <button onclick="setLibraryFilter('all')" class="touch-target px-4 py-2 rounded-xl text-xs font-bold bg-cyan-600 text-white">
+              Show All Stories
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    window.selectStoryToStudy = function (id) {
+      activeStoryId = id;
+      focusedIndex = 0;
+      currentFilter = "all";
+      updateFilterPillsUI();
+      saveProfileProgressLocal();
+      scheduleAutoSaveProgress();
+      renderStudyView();
+      switchTab("study");
+    };
+
+    window.selectStoryToEdit = function (id) {
+      activeStoryId = id;
+      editCurrentStory();
+    };
+
+    window.deleteStoryById = async function (id) {
+      if (stories.length <= 1) {
+        showToast("Keep at least one story in your library.", "error");
+        return;
+      }
+      stories = stories.filter(s => s.id !== id);
+      delete cardStates[id];
+      delete completedStories[id];
+      delete opinionNotes[id];
+      if (activeStoryId === id) {
+        activeStoryId = stories[0].id;
+      }
+      saveSharedStoriesLocal();
+      saveProfileProgressLocal();
+      updateSidebarProfilesUI();
+      await deleteSharedStoryFromFirestore(id);
+      await syncProfileProgressToFirestore(activeProfileId);
+      renderLibraryView();
+      renderStudyView();
+      showToast("Story deleted from shared library.", "info");
+    };
+
+    window.restoreSampleStories = async function () {
+      const existingIds = new Set(stories.map(s => s.id));
+      let added = 0;
+      for (const sample of SAMPLE_STORIES) {
+        if (!existingIds.has(sample.id)) {
+          const clone = JSON.parse(JSON.stringify(sample));
+          stories.push(clone);
+          await syncSharedStoryToFirestore(clone);
+          added++;
+        }
+      }
+      if (added === 0) {
+        showToast("All sample stories are already in your library!", "info");
+      } else {
+        saveSharedStoriesLocal();
+        updateSidebarProfilesUI();
+        renderLibraryView();
+        showToast(`Restored ${added} sample stor${added === 1 ? "y" : "ies"}!`, "success");
+      }
+    };
+
+    window.exportStoriesAsJSON = function () {
+      const payload = {
+        profileId: activeProfileId,
+        profileName: profileNames[activeProfileId],
+        exportedAt: new Date().toISOString(),
+        stories: stories,
+        cardStates: cardStates,
+        completedStories: completedStories,
+        opinionNotes: opinionNotes
+      };
+      const dataUri = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+      const a = document.createElement("a");
+      a.href = dataUri;
+      const slug = (profileNames[activeProfileId] || activeProfileId).toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      a.download = `kathavani_${slug}_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("JSON backup downloaded!", "success");
+    };
+
+    window.importStoriesFromJSON = function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          const importedStories = Array.isArray(imported) ? imported : imported?.stories;
+          if (!Array.isArray(importedStories) || importedStories.length === 0) {
+            throw new Error("Invalid");
+          }
+
+          // Merge imported stories into the shared catalog
+          const mergedMap = new Map(stories.map(s => [s.id, s]));
+          importedStories.forEach(s => {
+            if (s && s.id) mergedMap.set(s.id, s);
+          });
+          stories = Array.from(mergedMap.values());
+
+          if (imported && !Array.isArray(imported)) {
+            if (imported.cardStates) cardStates = { ...cardStates, ...imported.cardStates };
+            if (imported.completedStories) completedStories = { ...completedStories, ...imported.completedStories };
+            if (imported.opinionNotes) opinionNotes = { ...opinionNotes, ...imported.opinionNotes };
+          }
+          if (!stories.some(s => s.id === activeStoryId)) {
+            activeStoryId = stories[0].id;
+          }
+
+          saveSharedStoriesLocal();
+          saveProfileProgressLocal();
+          updateSidebarProfilesUI();
+          for (const s of importedStories) {
+            await syncSharedStoryToFirestore(s);
+          }
+          await syncProfileProgressToFirestore(activeProfileId);
+          renderLibraryView();
+          renderStudyView();
+          toggleSidebar(false);
+          showToast(`Imported ${importedStories.length} stories across all profiles!`, "success");
+        } catch (err) {
+          showToast("Invalid JSON backup file.", "error");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    };
+
+    // =========================================================================
+    // KEYBOARD SHORTCUTS & UTILITIES
+    // =========================================================================
+    function setupKeyboardShortcuts() {
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          toggleSidebar(false);
+          closeEmailLoginModal();
+          return;
+        }
+
+        const studyVisible = !document.getElementById("view-study").classList.contains("hidden");
+        if (!studyVisible) return;
+
+        const tag = document.activeElement.tagName.toLowerCase();
+        if (tag === "input" || tag === "textarea") return;
+
+        const story = getActiveStory();
+        if (!story || !story.pairs.length) return;
+
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          focusedIndex = Math.min(story.pairs.length - 1, focusedIndex + 1);
+          renderRecallCards();
+          document.getElementById(`recall-card-${focusedIndex}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          focusedIndex = Math.max(0, focusedIndex - 1);
+          renderRecallCards();
+          document.getElementById(`recall-card-${focusedIndex}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          toggleCardReveal(focusedIndex);
+        }
+      });
+    }
+
+    window.copyTextById = function (elId, label) {
+      const text = document.getElementById(elId).textContent;
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+      showToast(`${label} copied!`, "success");
+    };
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const styles = {
+        success: "bg-slate-900/95 border-emerald-400/60 text-emerald-100",
+        error: "bg-rose-950/95 border-rose-500/70 text-rose-100",
+        info: "bg-slate-900/95 border-cyan-500/50 text-cyan-100"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl text-xs sm:text-sm font-bold animate-fade-in ${styles[type] || styles.info}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.28s ease";
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
