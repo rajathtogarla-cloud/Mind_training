@@ -543,9 +543,77 @@
       </div>
 
       <!-- =================================================================
-           STEP 1: FULL STORY IN ONE GO (ENGLISH + TELUGU)
+           3 EXCLUSIVE MODE BUTTONS (ONLY STORY HEADER + SELECTED MODE SHOWN)
       ================================================================= -->
-      <div class="rounded-2xl bg-[#0f1626] border border-slate-800 overflow-hidden shadow-lg">
+      <div id="study-launcher-bar" class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+        <button type="button" onclick="selectStudyMode('full')" id="study-launcher-full"
+          class="touch-target group rounded-2xl p-4 sm:p-5 bg-[#0f1626] border border-slate-800 hover:border-amber-500/50 shadow-lg transition-all flex items-center justify-between gap-3 text-left">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white font-display font-extrabold text-base flex items-center justify-center shrink-0 shadow-md shadow-amber-500/20">
+              1
+            </span>
+            <div class="min-w-0">
+              <span class="block font-extrabold text-sm sm:text-base text-white group-hover:text-amber-200 transition truncate">
+                Full Story in One Go
+              </span>
+              <span class="block text-xs text-slate-400 truncate">
+                Read complete Telugu &amp; English story
+              </span>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold text-amber-300 shrink-0">→</span>
+        </button>
+
+        <button type="button" onclick="selectStudyMode('recall')" id="study-launcher-recall"
+          class="touch-target group rounded-2xl p-4 sm:p-5 bg-[#0f1626] border border-slate-800 hover:border-cyan-500/50 shadow-lg transition-all flex items-center justify-between gap-3 text-left">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-white font-display font-extrabold text-base flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/20">
+              2
+            </span>
+            <div class="min-w-0">
+              <span class="block font-extrabold text-sm sm:text-base text-white group-hover:text-cyan-200 transition truncate">
+                Sentence-by-Sentence Active Recall
+              </span>
+              <span class="block text-xs text-slate-400 truncate">
+                Tap each Telugu sentence to verify English
+              </span>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold text-cyan-300 shrink-0">→</span>
+        </button>
+
+        <button type="button" onclick="selectStudyMode('opinion')" id="study-launcher-opinion"
+          class="touch-target group rounded-2xl p-4 sm:p-5 bg-[#0f1626] border border-slate-800 hover:border-violet-500/50 shadow-lg transition-all flex items-center justify-between gap-3 text-left">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white font-display font-extrabold text-base flex items-center justify-center shrink-0 shadow-md shadow-violet-500/20">
+              3
+            </span>
+            <div class="min-w-0">
+              <span class="block font-extrabold text-sm sm:text-base text-white group-hover:text-violet-200 transition truncate">
+                Express Your Opinion in English
+              </span>
+              <span class="block text-xs text-slate-400 truncate">
+                Speak or write your thoughts in one go
+              </span>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold text-violet-300 shrink-0">→</span>
+        </button>
+      </div>
+
+      <!-- Focused Mode Back Bar (Shown when viewing Mode 1, 2, or 3 so user can return to the 3 buttons) -->
+      <div id="study-focused-topbar" class="hidden rounded-2xl px-4 py-3 bg-[#0f1626] border border-slate-800 flex items-center justify-between gap-3 animate-fade-in">
+        <button type="button" onclick="selectStudyMode(null)"
+          class="touch-target px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+          <span>← Back to Options</span>
+        </button>
+        <span id="study-focused-mode-label" class="text-xs sm:text-sm font-extrabold text-cyan-300 truncate"></span>
+      </div>
+
+      <!-- =================================================================
+           STEP 1: FULL STORY IN ONE GO (ENGLISH + TELUGU — HIDDEN ON LOAD)
+      ================================================================= -->
+      <div id="study-section-full" class="hidden rounded-2xl bg-[#0f1626] border border-slate-800 overflow-hidden shadow-lg animate-fade-in">
         <!-- Step 1 Toolbar -->
         <div class="px-4 sm:px-6 py-4 bg-slate-900/85 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -630,9 +698,9 @@
       </div>
 
       <!-- =================================================================
-           STEP 2: SENTENCE-BY-SENTENCE ACTIVE RECALL
+           STEP 2: SENTENCE-BY-SENTENCE ACTIVE RECALL (HIDDEN ON LOAD)
       ================================================================= -->
-      <div class="space-y-4">
+      <div id="study-section-recall" class="hidden space-y-4 animate-fade-in">
         <!-- Step 2 Controls Bar -->
         <div class="rounded-2xl p-4 sm:p-5 bg-[#0f1626] border border-slate-800 space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -695,9 +763,9 @@
       </div>
 
       <!-- =================================================================
-           STEP 3: EXPRESS YOUR OPINION IN ENGLISH IN ONE GO
+           STEP 3: EXPRESS YOUR OPINION IN ENGLISH IN ONE GO (HIDDEN ON LOAD)
       ================================================================= -->
-      <div class="opinion-banner-card rounded-2xl p-4 sm:p-7 bg-gradient-to-br from-violet-950/50 via-[#12182d] to-fuchsia-950/35 border border-cyan-500/30 shadow-xl space-y-5">
+      <div id="study-section-opinion" class="hidden opinion-banner-card rounded-2xl p-4 sm:p-7 bg-gradient-to-br from-violet-950/50 via-[#12182d] to-fuchsia-950/35 border border-cyan-500/30 shadow-xl space-y-5 animate-fade-in">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex items-start gap-3">
             <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">
@@ -814,7 +882,7 @@
           </p>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <select id="auto-split-mode"
-              class="rounded-lg bg-[#0f1626] border border-slate-700 text-xs font-semibold text-slate-200 px-3 py-2 outline-none focus:border-cyan-400">
+              class="rounded-lg bg-[#0f1626] border border-slate-700 text-xs font-semibold text-slate-200 py-2 outline-none focus:border-cyan-400">
               <option value="chunk" selected>Smart Short Chunks (Punctuation &amp; Conjunctions)</option>
               <option value="sentence">Full Sentences (. ! ?)</option>
             </select>
@@ -1096,6 +1164,7 @@
     const STORAGE_SHARED_STORIES_KEY = "kathavani_shared_stories_v4";
     const STORAGE_ACTIVE_PROFILE_KEY = "kathavani_active_profile_v3";
     const STORAGE_PROFILE_NAMES_KEY = "kathavani_profile_names_v3";
+    const STORAGE_PROFILE_NAMES_UPDATED_KEY = "kathavani_profile_names_updated_v4";
     const STORAGE_THEME_KEY = "kathavani_theme_v3";
 
     // Legacy storage keys for seamless one-time migration
@@ -1103,113 +1172,8 @@
     const LEGACY_P2_STORIES_KEY = "kathavani_profile_2_stories_v3";
     const LEGACY_V2_STORIES_KEY = "kathavani_crimson_stories_v2";
 
-    // 2 Rich, Realistic Pre-Loaded Sample Stories
-    const SAMPLE_STORIES = [
-      {
-        id: "sample-mango-sapling",
-        title: "The Wise Farmer & The Mango Sapling (తెలివైన రైతు మరియు మామిడి మొక్క)",
-        fullEnglish:
-          "Once upon a time, in a peaceful green village, there lived an eighty-year-old farmer named Ramayya. One bright morning, he was carefully planting tiny mango saplings in his backyard.\n" +
-          "A young traveler walking past the fence stopped and looked at him in surprise. \"Grandfather, you are already eighty years old! It will take at least ten years for these saplings to grow into trees and bear fruit. You may not even be around to taste them, so why are you working so hard?\" he asked.\n" +
-          "Ramayya wiped his brow, smiled warmly, and replied, \"My son, the sweet mangoes I enjoyed throughout my childhood came from trees planted by my ancestors. Today, I am planting these saplings so that my children and grandchildren can enjoy their shade and fruit. True happiness lies in doing good deeds for future generations, not just for ourselves.\"\n" +
-          "Deeply moved by the old man's wisdom, the young traveler realized his own selfishness and immediately stepped forward to help Ramayya water the saplings.",
-        fullTelugu:
-          "అనగనగా ఒక ప్రశాంతమైన పచ్చని గ్రామంలో రామయ్య అనే ఎనభై ఏళ్ల వృద్ధ రైతు ఉండేవాడు. ఒకరోజు ఉదయం అతను తన ఇంటి పెరట్లో చిన్న మామిడి మొక్కలను ఎంతో శ్రద్ధగా నాటుతున్నాడు.\n" +
-          "ఆ దారిలో వెళ్తున్న ఒక యువ ప్రయాణికుడు ఆగి, రామయ్యను ఆశ్చర్యంగా చూశాడు. \"తాతగారూ, మీకు ఇప్పటికే ఎనభై ఏళ్లు నిండాయి కదా! ఈ చిన్న మొక్కలు పెద్ద చెట్లై పండ్లు ఇవ్వడానికి కనీసం పదేళ్లు పడుతుంది. మీరు ఆ పండ్లను తినలేరు కదా, మరి ఎందుకు ఇంత కష్టపడుతున్నారు?\" అని అడిగాడు.\n" +
-          "రామయ్య తన నుదుటిపై చెమట తుడుచుకుని, చిరునవ్వుతో ఇలా సమాధానం ఇచ్చాడు: \"నాయనా, నేను చిన్నప్పటి నుండి తిన్న తీయని మామిడి పండ్ల చెట్లను నా పూర్వీకులు నాటారు. ఇప్పుడు నేను నాటే ఈ మొక్కల నీడను, పండ్లను నా పిల్లలు, మనవళ్లు ఆస్వాదిస్తారు. మనం కేవలం మన కోసమే కాకుండా, రాబోయే తరాల కోసం మంచి పనులు చేయడంలోనే నిజమైన ఆనందం ఉంది.\"\n" +
-          "ఆ పెద్దాయన వివేకవంతమైన మాటలకు కదిలిపోయిన ఆ యువకుడు తన స్వార్థాన్ని తెలుసుకుని, వెంటనే ముందుకు వచ్చి రామయ్యతో కలిసి మొక్కలకు నీళ్లు పోయడానికి సహాయం చేశాడు.",
-        pairs: [
-          {
-            telugu: "అనగనగా ఒక ప్రశాంతమైన పచ్చని గ్రామంలో రామయ్య అనే ఎనభై ఏళ్ల వృద్ధ రైతు ఉండేవాడు.",
-            english: "Once upon a time, in a peaceful green village, there lived an eighty-year-old farmer named Ramayya."
-          },
-          {
-            telugu: "ఒకరోజు ఉదయం అతను తన ఇంటి పెరట్లో చిన్న మామిడి మొక్కలను ఎంతో శ్రద్ధగా నాటుతున్నాడు.",
-            english: "One bright morning, he was carefully planting tiny mango saplings in his backyard."
-          },
-          {
-            telugu: "ఆ దారిలో వెళ్తున్న ఒక యువ ప్రయాణికుడు ఆగి, రామయ్యను ఆశ్చర్యంగా చూశాడు.",
-            english: "A young traveler walking past stopped and looked at Ramayya in surprise."
-          },
-          {
-            telugu: "ఈ చిన్న మొక్కలు పెద్ద చెట్లై పండ్లు ఇవ్వడానికి కనీసం పదేళ్లు పడుతుంది.",
-            english: "It will take at least ten years for these tiny saplings to grow into trees and bear fruit."
-          },
-          {
-            telugu: "మీరు ఆ పండ్లను తినలేరు కదా, మరి ఎందుకు ఇంత కష్టపడుతున్నారు?",
-            english: "You will not be able to eat those fruits, so why are you working so hard?"
-          },
-          {
-            telugu: "నేను చిన్నప్పటి నుండి తిన్న తీయని మామిడి పండ్ల చెట్లను నా పూర్వీకులు నాటారు.",
-            english: "The sweet mango trees whose fruits I enjoyed since childhood were planted by my ancestors."
-          },
-          {
-            telugu: "ఇప్పుడు నేను నాటే ఈ మొక్కల పండ్లను నా పిల్లలు, మనవళ్లు ఆస్వాదిస్తారు.",
-            english: "Now, my children and grandchildren will enjoy the fruits of the saplings I plant today."
-          },
-          {
-            telugu: "మనం కేవలం మన కోసమే కాకుండా, రాబోయే తరాల కోసం మంచి పనులు చేయాలి.",
-            english: "We should not live only for ourselves, but also do good deeds for future generations."
-          },
-          {
-            telugu: "ఆ పెద్దాయన మాటలకు కదిలిపోయిన ఆ యువకుడు తన స్వార్థాన్ని తెలుసుకుని సహాయం చేయడానికి ముందుకు వచ్చాడు.",
-            english: "Moved by the old man's words, the young man realized his selfishness and stepped forward to help."
-          }
-        ],
-        opinionNote: "",
-        updatedAt: Date.now()
-      },
-      {
-        id: "sample-cracked-pot",
-        title: "The Tale of Two Water Pots (రెండు నీటి కుండల కథ)",
-        fullEnglish:
-          "A water bearer in a village carried two large clay pots every morning on the ends of a wooden pole across his shoulders. One pot was flawless and always delivered a full portion of water, while the other pot had a small crack and arrived only half full.\n" +
-          "For two whole years, the cracked pot felt ashamed of its imperfection and apologized to the water bearer one day by the stream. \"I am so sorry that water leaks out through my crack all the way back to your house,\" the pot said sadly.\n" +
-          "The water bearer smiled kindly and replied, \"Have you noticed that bright, colorful wildflowers grow only on your side of the path, and not on the other pot's side? Knowing about your flaw, I planted flower seeds along your side of the trail, and every day you have watered them without even realizing it.\"\n" +
-          "The cracked pot finally understood that our unique flaws can bring unexpected beauty into the world when used with kindness.",
-        fullTelugu:
-          "ఒక గ్రామంలో నీళ్లు మోసే వ్యక్తి ప్రతిరోజూ ఉదయం తన భుజాలపై ఒక కర్రకు రెండు వైపులా రెండు పెద్ద మట్టి కుండలను కట్టుకుని నీళ్లు తెచ్చేవాడు. వాటిలో ఒక కుండ ఏ లోపం లేకుండా నిండుగా నీళ్లను చేర్చేది, కానీ రెండో కుండకు ఒక చిన్న పగులు ఉండటం వల్ల ఇంటికి చేరేసరికి సగం నీళ్లు మాత్రమే మిగిలేవి.\n" +
-          "రెండు సంవత్సరాల పాటు ఆ పగిలిన కుండ తన లోపాన్ని తలుచుకుని ఎంతో సిగ్గుపడింది. ఒకరోజు వాగు దగ్గర ఆ వ్యక్తికి క్షమాపణ చెబుతూ, \"నా పగులు వల్ల దారి పొడవునా నీళ్లు కారిపోతున్నాయి, నన్ను క్షమించండి\" అని బాధగా అంది.\n" +
-          "ఆ నీళ్లు మోసే వ్యక్తి దయతో నవ్వుతూ, \"నువ్వు ఎప్పుడైనా గమనించావా? దారిలో నీ వైపు మాత్రమే రంగురంగుల అందమైన అడవి పూలు పూశాయి, రెండో కుండ వైపు లేవు. నీ పగులు గురించి తెలిసే నేను ఆ దారిలో పూల విత్తనాలు చల్లాను; నువ్వు తెలియకుండానే ప్రతిరోజూ వాటికి నీళ్లు పోస్తున్నావు\" అని చెప్పాడు.\n" +
-          "మనలో ఉన్న లోపాలను కూడా ప్రేమతో, మంచితనంతో ఉపయోగిస్తే అవి ప్రపంచానికి ఎంతో అందాన్ని తెస్తాయని ఆ పగిలిన కుండ అప్పుడు అర్థం చేసుకుంది.",
-        pairs: [
-          {
-            telugu: "ఒక గ్రామంలో నీళ్లు మోసే వ్యక్తి ప్రతిరోజూ ఉదయం రెండు పెద్ద మట్టి కుండలలో నీళ్లు తెచ్చేవాడు.",
-            english: "A water bearer in a village carried water every morning in two large clay pots."
-          },
-          {
-            telugu: "వాటిలో ఒక కుండ ఏ లోపం లేకుండా నిండుగా నీళ్లను చేర్చేది.",
-            english: "One of the pots had no flaws and always delivered a full portion of water."
-          },
-          {
-            telugu: "కానీ రెండో కుండకు ఒక చిన్న పగులు ఉండటం వల్ల సగం నీళ్లు మాత్రమే మిగిలేవి.",
-            english: "However, because the second pot had a small crack, only half the water remained."
-          },
-          {
-            telugu: "రెండు సంవత్సరాల పాటు ఆ పగిలిన కుండ తన లోపాన్ని తలుచుకుని ఎంతో సిగ్గుపడింది.",
-            english: "For two whole years, the cracked pot felt deeply ashamed of its imperfection."
-          },
-          {
-            telugu: "నా పగులు వల్ల దారి పొడవునా నీళ్లు కారిపోతున్నాయి, నన్ను క్షమించండి.",
-            english: "Water leaks out through my crack all along the path; please forgive me."
-          },
-          {
-            telugu: "దారిలో నీ వైపు మాత్రమే రంగురంగుల అందమైన పూలు పూశాయి, గమనించావా?",
-            english: "Have you noticed that colorful, beautiful flowers bloomed only on your side of the path?"
-          },
-          {
-            telugu: "నీ పగులు గురించి తెలిసే నేను ఆ దారిలో పూల విత్తనాలు చల్లాను.",
-            english: "Knowing about your flaw, I planted flower seeds along your side of the trail."
-          },
-          {
-            telugu: "మనలో ఉన్న లోపాలను కూడా మంచితనంతో ఉపయోగిస్తే అవి ప్రపంచానికి అందాన్ని తెస్తాయి.",
-            english: "When our flaws are used with kindness, they can bring unexpected beauty into the world."
-          }
-        ],
-        opinionNote: "",
-        updatedAt: Date.now() - 10000
-      }
-    ];
+    // No pre-loaded sample stories (starts empty until you create or import stories)
+    const SAMPLE_STORIES = [];
 
     // Profile & Theme State
     let activeProfileId = "profile_1"; // 'profile_1' | 'profile_2'
@@ -1388,7 +1352,7 @@
       if (mergedMap.size > 0) {
         stories = Array.from(mergedMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       } else {
-        stories = JSON.parse(JSON.stringify(SAMPLE_STORIES));
+        stories = [];
       }
 
       saveSharedStoriesLocal();
@@ -1500,13 +1464,18 @@
       input.className = "w-full rounded-lg bg-slate-900 border border-cyan-400 px-2 py-1 text-xs font-bold text-white outline-none";
       input.onclick = (e) => e.stopPropagation();
 
-      const commitRename = () => {
+      const commitRename = async () => {
         const trimmed = input.value.trim();
-        if (trimmed) {
+        if (trimmed && trimmed !== profileNames[pid]) {
           profileNames[pid] = trimmed;
           localStorage.setItem(STORAGE_PROFILE_NAMES_KEY, JSON.stringify(profileNames));
+          localStorage.setItem(STORAGE_PROFILE_NAMES_UPDATED_KEY, String(Date.now()));
+          updateSidebarProfilesUI();
+          await syncProfileNamesToFirestore();
+          showToast(`Renamed to "${trimmed}"`, "success");
+        } else {
+          updateSidebarProfilesUI();
         }
-        updateSidebarProfilesUI();
       };
 
       input.onblur = commitRename;
@@ -1670,6 +1639,7 @@
           updateAuthStatusUI(currentAuthUser);
 
           if (currentAuthUser && !currentAuthUser.isAnonymous && db) {
+            await syncProfileNamesToFirestore();
             await syncAllSharedStoriesToFirestore();
             await syncProfileProgressToFirestore(activeProfileId);
             startFirestoreListener();
@@ -1708,6 +1678,20 @@
           snapshot.forEach((docSnap) => {
             const docId = docSnap.id;
             const data = docSnap.data() || {};
+
+            // 0. Handle shared profile names metadata document
+            if (docId === "profile_meta" || data.docType === "profile_meta") {
+              const incomingNames = data.profileNames;
+              const incomingUpdated = data.updatedAt || 0;
+              const localUpdated = Number(localStorage.getItem(STORAGE_PROFILE_NAMES_UPDATED_KEY) || 0);
+              if (incomingNames && typeof incomingNames === "object" && incomingUpdated >= localUpdated) {
+                profileNames = { ...profileNames, ...incomingNames };
+                localStorage.setItem(STORAGE_PROFILE_NAMES_KEY, JSON.stringify(profileNames));
+                localStorage.setItem(STORAGE_PROFILE_NAMES_UPDATED_KEY, String(incomingUpdated));
+                updateSidebarProfilesUI();
+              }
+              return;
+            }
 
             // 1. Handle per-profile progress documents
             if (docId.startsWith("profile_progress__") || data.docType === "profile_progress") {
@@ -1817,6 +1801,27 @@
       if (!db || !currentAuthUser || currentAuthUser.isAnonymous) return;
       for (const s of stories) {
         await syncSharedStoryToFirestore(s);
+      }
+    }
+
+    async function syncProfileNamesToFirestore() {
+      if (!db || !currentAuthUser || currentAuthUser.isAnonymous) return;
+      const updatedAt = Number(localStorage.getItem(STORAGE_PROFILE_NAMES_UPDATED_KEY) || Date.now());
+      try {
+        await setDoc(
+          doc(db, FIRESTORE_COLLECTION, "profile_meta"),
+          {
+            docType: "profile_meta",
+            profileNames: {
+              profile_1: profileNames.profile_1 || "Profile 1",
+              profile_2: profileNames.profile_2 || "Profile 2"
+            },
+            updatedAt
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.error("Error writing profile names to Firestore:", err);
       }
     }
 
@@ -2013,7 +2018,27 @@
     // =========================================================================
     function renderStudyView() {
       const story = getActiveStory();
-      if (!story) return;
+      document.getElementById("desk-lib-count").textContent = stories.length;
+      if (!story) {
+        document.getElementById("study-story-title").textContent = "No Stories Yet";
+        document.getElementById("study-sentence-count-badge").textContent = "0 Sentences";
+        document.getElementById("study-completed-badge")?.classList.add("hidden");
+        document.getElementById("display-full-telugu").textContent = "";
+        document.getElementById("display-full-english").textContent = "";
+        document.getElementById("opinion-scratchpad").value = "";
+        updateOpinionWordCount();
+        document.getElementById("progress-label").textContent = "0 / 0 Mastered";
+        document.getElementById("progress-bar").style.width = "0%";
+        document.getElementById("recall-cards-grid").innerHTML = `
+          <div class="p-8 rounded-2xl bg-[#0f1626] border border-dashed border-slate-700 text-center space-y-3">
+            <p class="text-slate-200 font-bold">No stories in your library yet.</p>
+            <button onclick="openNewStoryForm()" class="touch-target px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
+              + Create Your First Story
+            </button>
+          </div>
+        `;
+        return;
+      }
 
       document.getElementById("study-story-title").textContent = story.title;
       document.getElementById("study-sentence-count-badge").textContent = `${story.pairs.length} Sentence${story.pairs.length === 1 ? "" : "s"}`;
@@ -2308,6 +2333,47 @@
         pEnglish.classList.remove("hidden");
         cols.className = "grid grid-cols-1 gap-4 sm:gap-5";
       }
+    };
+
+    let activeStudySubMode = null; // null | 'full' | 'recall' | 'opinion'
+
+    window.selectStudyMode = function (modeKey) {
+      activeStudySubMode = modeKey;
+
+      const launcherBar = document.getElementById("study-launcher-bar");
+      const focusedBar = document.getElementById("study-focused-topbar");
+      const focusedLabel = document.getElementById("study-focused-mode-label");
+
+      const secFull = document.getElementById("study-section-full");
+      const secRecall = document.getElementById("study-section-recall");
+      const secOpinion = document.getElementById("study-section-opinion");
+
+      secFull?.classList.add("hidden");
+      secRecall?.classList.add("hidden");
+      secOpinion?.classList.add("hidden");
+
+      if (!modeKey) {
+        launcherBar?.classList.remove("hidden");
+        focusedBar?.classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      launcherBar?.classList.add("hidden");
+      focusedBar?.classList.remove("hidden");
+
+      if (modeKey === "full") {
+        secFull?.classList.remove("hidden");
+        if (focusedLabel) focusedLabel.textContent = "1. Full Story in One Go";
+      } else if (modeKey === "recall") {
+        secRecall?.classList.remove("hidden");
+        if (focusedLabel) focusedLabel.textContent = "2. Sentence-by-Sentence Active Recall";
+      } else if (modeKey === "opinion") {
+        secOpinion?.classList.remove("hidden");
+        if (focusedLabel) focusedLabel.textContent = "3. Express Your Opinion in English";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     window.toggleCollapseFullStory = function () {
@@ -2957,6 +3023,7 @@
       activeStoryId = id;
       focusedIndex = 0;
       currentFilter = "all";
+      selectStudyMode(null);
       updateFilterPillsUI();
       saveProfileProgressLocal();
       scheduleAutoSaveProgress();
@@ -2970,16 +3037,12 @@
     };
 
     window.deleteStoryById = async function (id) {
-      if (stories.length <= 1) {
-        showToast("Keep at least one story in your library.", "error");
-        return;
-      }
       stories = stories.filter(s => s.id !== id);
       delete cardStates[id];
       delete completedStories[id];
       delete opinionNotes[id];
       if (activeStoryId === id) {
-        activeStoryId = stories[0].id;
+        activeStoryId = stories[0]?.id || null;
       }
       saveSharedStoriesLocal();
       saveProfileProgressLocal();
