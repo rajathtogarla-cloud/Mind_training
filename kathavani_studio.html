@@ -1639,10 +1639,9 @@
           updateAuthStatusUI(currentAuthUser);
 
           if (currentAuthUser && !currentAuthUser.isAnonymous && db) {
-            await syncProfileNamesToFirestore();
+            startFirestoreListener();
             await syncAllSharedStoriesToFirestore();
             await syncProfileProgressToFirestore(activeProfileId);
-            startFirestoreListener();
           } else {
             if (firestoreUnsubscribe) {
               firestoreUnsubscribe();
@@ -1806,7 +1805,10 @@
 
     async function syncProfileNamesToFirestore() {
       if (!db || !currentAuthUser || currentAuthUser.isAnonymous) return;
-      const updatedAt = Number(localStorage.getItem(STORAGE_PROFILE_NAMES_UPDATED_KEY) || Date.now());
+      const rawUpdated = localStorage.getItem(STORAGE_PROFILE_NAMES_UPDATED_KEY);
+      if (!rawUpdated) return;
+
+      const updatedAt = Number(rawUpdated);
       try {
         await setDoc(
           doc(db, FIRESTORE_COLLECTION, "profile_meta"),
