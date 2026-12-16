@@ -426,7 +426,7 @@
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Account &amp; Cloud Sync</span>
           <span id="sidebar-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-200 border border-amber-500/30">
-            Local Ready
+            Cloud Only
           </span>
         </div>
 
@@ -1161,27 +1161,38 @@
     };
 
     const FIRESTORE_COLLECTION = "kathavani_stories";
-    const STORAGE_SHARED_STORIES_KEY = "kathavani_shared_stories_v4";
-    const STORAGE_ACTIVE_PROFILE_KEY = "kathavani_active_profile_v3";
-    const STORAGE_PROFILE_NAMES_KEY = "kathavani_profile_names_v3";
-    const STORAGE_PROFILE_NAMES_UPDATED_KEY = "kathavani_profile_names_updated_v4";
-    const STORAGE_THEME_KEY = "kathavani_theme_v3";
-
-    // Legacy storage keys for seamless one-time migration
-    const LEGACY_P1_STORIES_KEY = "kathavani_profile_1_stories_v3";
-    const LEGACY_P2_STORIES_KEY = "kathavani_profile_2_stories_v3";
-    const LEGACY_V2_STORIES_KEY = "kathavani_crimson_stories_v2";
 
     // No pre-loaded sample stories (starts empty until you create or import stories)
     const SAMPLE_STORIES = [];
 
     // Profile & Theme State
-    let activeProfileId = "profile_1"; // 'profile_1' | 'profile_2'
+    const PROFILE_STORAGE_KEY = "kathavani_selected_profile_v1";
+    const THEME_STORAGE_KEY = "kathavani_selected_theme_v1";
+
+    let activeProfileId = (() => {
+      try {
+        const saved = localStorage.getItem(PROFILE_STORAGE_KEY);
+        return saved === "profile_2" ? "profile_2" : "profile_1";
+      } catch (e) {
+        return "profile_1";
+      }
+    })(); // 'profile_1' | 'profile_2'
+
     let profileNames = {
       profile_1: "Profile 1",
       profile_2: "Profile 2"
     };
-    let currentTheme = "dark"; // 'dark' | 'light'
+    let profileNamesUpdatedAt = 0;
+    let activeProfileUpdatedAt = 0;
+
+    let currentTheme = (() => {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        return saved === "light" ? "light" : "dark";
+      } catch (e) {
+        return "dark";
+      }
+    })(); // 'dark' | 'light'
 
     // Shared Story Catalog (Visible across ALL profiles)
     let stories = [];
@@ -1191,6 +1202,13 @@
     let cardStates = {};       // { [storyId]: { [idx]: { revealed: bool, status: 'none'|'mastered'|'practice', attempt: string } } }
     let completedStories = {}; // { [storyId]: true }
     let opinionNotes = {};     // { [storyId]: "user's personal opinion text" }
+    let hasUnsyncedLocalEdits = false;
+    let initialCloudLoaded = false;
+
+    const remoteProfileProgress = {
+      profile_1: { activeStoryId: null, cardStates: {}, completedStories: {}, opinionNotes: {}, updatedAt: 0 },
+      profile_2: { activeStoryId: null, cardStates: {}, completedStories: {}, opinionNotes: {}, updatedAt: 0 }
+    };
 
     // UI Filters & Layout
     let currentFilter = "all";        // 'all' | 'unrevealed' | 'practice' | 'mastered'
@@ -1221,7 +1239,6 @@
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       initTheme();
-      initProfilesMeta();
       loadSharedStories();
       loadProfileProgress(activeProfileId);
       renderStudyView();
@@ -1248,16 +1265,14 @@
     };
 
     function initTheme() {
-      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
-      if (savedTheme === "light" || savedTheme === "dark") {
-        currentTheme = savedTheme;
-      }
       applyThemeUI(currentTheme);
     }
 
     window.setTheme = function (theme) {
       currentTheme = theme;
-      localStorage.setItem(STORAGE_THEME_KEY, theme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch (e) {}
       applyThemeUI(theme);
     };
 
@@ -1288,140 +1303,46 @@
     }
 
     // =========================================================================
-    // SHARED STORY CATALOG + PER-PROFILE PROGRESS STORAGE
+    // SHARED STORY CATALOG + PER-PROFILE PROGRESS (CLOUD-BACKED)
     // =========================================================================
-    function getProfileProgressKey(pid) {
-      return `kathavani_${pid}_progress_v4`;
-    }
-
-    function initProfilesMeta() {
-      try {
-        const savedNames = localStorage.getItem(STORAGE_PROFILE_NAMES_KEY);
-        if (savedNames) {
-          const parsed = JSON.parse(savedNames);
-          if (parsed && typeof parsed === "object") {
-            profileNames = { ...profileNames, ...parsed };
-          }
-        }
-      } catch (e) {}
-
-      const savedPid = localStorage.getItem(STORAGE_ACTIVE_PROFILE_KEY);
-      if (savedPid === "profile_1" || savedPid === "profile_2") {
-        activeProfileId = savedPid;
-      }
-    }
-
     function loadSharedStories() {
-      const mergedMap = new Map();
-
-      // 1. Load primary shared catalog if present
-      try {
-        const rawShared = localStorage.getItem(STORAGE_SHARED_STORIES_KEY);
-        if (rawShared) {
-          const arr = JSON.parse(rawShared);
-          if (Array.isArray(arr)) {
-            arr.forEach(s => {
-              if (s && s.id) mergedMap.set(s.id, s);
-            });
-          }
-        }
-      } catch (e) {}
-
-      // 2. If shared catalog is empty, migrate any stories from legacy profile keys
-      if (mergedMap.size === 0) {
-        [LEGACY_P1_STORIES_KEY, LEGACY_P2_STORIES_KEY, LEGACY_V2_STORIES_KEY].forEach((legKey) => {
-          try {
-            const rawLeg = localStorage.getItem(legKey);
-            if (rawLeg) {
-              const arr = JSON.parse(rawLeg);
-              if (Array.isArray(arr)) {
-                arr.forEach(s => {
-                  if (s && s.id) {
-                    const existing = mergedMap.get(s.id);
-                    if (!existing || (s.updatedAt || 0) > (existing.updatedAt || 0)) {
-                      mergedMap.set(s.id, s);
-                    }
-                  }
-                });
-              }
-            }
-          } catch (e) {}
-        });
-      }
-
-      if (mergedMap.size > 0) {
-        stories = Array.from(mergedMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      } else {
+      if (!Array.isArray(stories)) {
         stories = [];
       }
-
-      saveSharedStoriesLocal();
     }
 
     function saveSharedStoriesLocal() {
-      try {
-        localStorage.setItem(STORAGE_SHARED_STORIES_KEY, JSON.stringify(stories));
-      } catch (err) {
-        showToast("Browser storage quota warning.", "error");
-      }
+      // Cloud-backed state; no story data stored in localStorage
     }
 
     function loadProfileProgress(pid) {
-      cardStates = {};
-      completedStories = {};
-      opinionNotes = {};
-      activeStoryId = null;
-
-      try {
-        const rawProg = localStorage.getItem(getProfileProgressKey(pid));
-        if (rawProg) {
-          const parsed = JSON.parse(rawProg);
-          if (parsed && typeof parsed === "object") {
-            cardStates = parsed.cardStates || {};
-            completedStories = parsed.completedStories || {};
-            opinionNotes = parsed.opinionNotes || {};
-            activeStoryId = parsed.activeStoryId || null;
-          }
-        } else {
-          // One-time migration from v3 profile keys if present
-          const legacyStatesRaw = localStorage.getItem(`kathavani_${pid}_card_states_v3`);
-          if (legacyStatesRaw) {
-            cardStates = JSON.parse(legacyStatesRaw) || {};
-          }
-          activeStoryId = localStorage.getItem(`kathavani_${pid}_active_id_v3`) || null;
-          stories.forEach((s) => {
-            if (s.opinionNote && !opinionNotes[s.id]) {
-              opinionNotes[s.id] = s.opinionNote;
-            }
-          });
+      const cachedProg = remoteProfileProgress[pid];
+      if (cachedProg && cachedProg.updatedAt > 0) {
+        cardStates = JSON.parse(JSON.stringify(cachedProg.cardStates || {}));
+        completedStories = { ...(cachedProg.completedStories || {}) };
+        opinionNotes = { ...(cachedProg.opinionNotes || {}) };
+        if (cachedProg.activeStoryId && stories.some(s => s.id === cachedProg.activeStoryId)) {
+          activeStoryId = cachedProg.activeStoryId;
         }
-      } catch (e) {
-        console.error("Progress load error:", e);
+      } else {
+        cardStates = {};
+        completedStories = {};
+        opinionNotes = {};
       }
-
       if (!activeStoryId || !stories.some(s => s.id === activeStoryId)) {
         activeStoryId = stories[0]?.id || null;
       }
-
-      saveProfileProgressLocal();
     }
 
     function saveProfileProgressLocal() {
-      try {
-        localStorage.setItem(STORAGE_ACTIVE_PROFILE_KEY, activeProfileId);
-        localStorage.setItem(
-          getProfileProgressKey(activeProfileId),
-          JSON.stringify({
-            activeStoryId,
-            cardStates,
-            completedStories,
-            opinionNotes,
-            updatedAt: Date.now()
-          })
-        );
-      } catch (err) {
-        showToast("Browser storage quota warning.", "error");
-      }
+      // Keep remoteProfileProgress cache in sync in memory
+      remoteProfileProgress[activeProfileId] = {
+        activeStoryId,
+        cardStates: JSON.parse(JSON.stringify(cardStates)),
+        completedStories: { ...completedStories },
+        opinionNotes: { ...opinionNotes },
+        updatedAt: remoteProfileProgress[activeProfileId]?.updatedAt || 0
+      };
     }
 
     window.switchProfile = async function (pid) {
@@ -1432,6 +1353,11 @@
 
       saveProfileProgressLocal();
       activeProfileId = pid;
+      activeProfileUpdatedAt = Date.now();
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, pid);
+      } catch (e) {}
+
       focusedIndex = 0;
       currentFilter = "all";
       updateFilterPillsUI();
@@ -1442,7 +1368,10 @@
       updateSidebarProfilesUI();
 
       if (db && currentAuthUser && !currentAuthUser.isAnonymous) {
-        await syncProfileProgressToFirestore(activeProfileId);
+        await syncProfileNamesToFirestore();
+        if (initialCloudLoaded) {
+          await syncProfileProgressToFirestore(activeProfileId);
+        }
       }
 
       toggleSidebar(false);
@@ -1468,8 +1397,7 @@
         const trimmed = input.value.trim();
         if (trimmed && trimmed !== profileNames[pid]) {
           profileNames[pid] = trimmed;
-          localStorage.setItem(STORAGE_PROFILE_NAMES_KEY, JSON.stringify(profileNames));
-          localStorage.setItem(STORAGE_PROFILE_NAMES_UPDATED_KEY, String(Date.now()));
+          profileNamesUpdatedAt = Date.now();
           updateSidebarProfilesUI();
           await syncProfileNamesToFirestore();
           showToast(`Renamed to "${trimmed}"`, "success");
@@ -1497,15 +1425,8 @@
       if (pid === activeProfileId) {
         return stories.filter(s => !!completedStories[s.id]).length;
       }
-      try {
-        const raw = localStorage.getItem(getProfileProgressKey(pid));
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const comp = parsed?.completedStories || {};
-          return stories.filter(s => !!comp[s.id]).length;
-        }
-      } catch (e) {}
-      return 0;
+      const comp = remoteProfileProgress[pid]?.completedStories || {};
+      return stories.filter(s => !!comp[s.id]).length;
     }
 
     function updateSidebarProfilesUI() {
@@ -1577,11 +1498,10 @@
         delete completedStories[id];
       }
 
-      saveProfileProgressLocal();
       updateSidebarProfilesUI();
       renderStudyView();
       renderLibraryView();
-      scheduleAutoSaveProgress();
+      flushCloudUploadForActiveProfile();
 
       const storyObj = stories.find(s => s.id === id);
       const label = storyObj ? storyObj.title : "Story";
@@ -1611,7 +1531,7 @@
         badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-200 border border-rose-500/35";
         if (noteEl && noteText) noteEl.textContent = noteText;
       } else {
-        badge.textContent = "Local Ready";
+        badge.textContent = "Cloud Ready";
         badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-200 border border-amber-500/30";
         if (noteEl) noteEl.textContent = noteText || "Sign in to automatically sync shared stories and each profile's progress to Firestore.";
       }
@@ -1619,14 +1539,16 @@
 
     async function initFirebaseAndAutoSync() {
       try {
-        const existingApps = getApps();
-        for (const app of existingApps) {
-          await deleteApp(app);
+        if (!firebaseAppInstance) {
+          const existingApps = getApps();
+          firebaseAppInstance = existingApps.length > 0 ? existingApps[0] : initializeApp(firebaseConfig);
         }
-
-        firebaseAppInstance = initializeApp(firebaseConfig);
-        authInstance = getAuth(firebaseAppInstance);
-        db = getFirestore(firebaseAppInstance);
+        if (!authInstance) {
+          authInstance = getAuth(firebaseAppInstance);
+        }
+        if (!db) {
+          db = getFirestore(firebaseAppInstance);
+        }
 
         try {
           await setPersistence(authInstance, browserLocalPersistence);
@@ -1634,15 +1556,27 @@
           console.warn("Persistence note:", pErr.message);
         }
 
+        if (authUnsubscribe) {
+          authUnsubscribe();
+        }
+
         authUnsubscribe = onAuthStateChanged(authInstance, async (user) => {
           currentAuthUser = user || null;
           updateAuthStatusUI(currentAuthUser);
 
           if (currentAuthUser && !currentAuthUser.isAnonymous && db) {
+            initialCloudLoaded = false;
             startFirestoreListener();
-            await syncAllSharedStoriesToFirestore();
-            await syncProfileProgressToFirestore(activeProfileId);
+            // Only push local items if user created edits before signing in; never overwrite cloud with empty initial state
+            if (stories.length > 0) {
+              await syncAllSharedStoriesToFirestore();
+            }
+            if (hasUnsyncedLocalEdits) {
+              await syncProfileProgressToFirestore(activeProfileId);
+              hasUnsyncedLocalEdits = false;
+            }
           } else {
+            initialCloudLoaded = false;
             if (firestoreUnsubscribe) {
               firestoreUnsubscribe();
               firestoreUnsubscribe = null;
@@ -1669,25 +1603,33 @@
         colRef,
         (snapshot) => {
           updateSidebarSyncBadge("synced");
+          initialCloudLoaded = true;
 
           const sharedMap = new Map();
           stories.forEach(s => sharedMap.set(s.id, s));
           let foundCloudStory = false;
+          let pendingActiveStoryId = null;
 
           snapshot.forEach((docSnap) => {
             const docId = docSnap.id;
             const data = docSnap.data() || {};
 
-            // 0. Handle shared profile names metadata document
+            // 0. Handle shared profile names & selected profile metadata document
             if (docId === "profile_meta" || data.docType === "profile_meta") {
               const incomingNames = data.profileNames;
               const incomingUpdated = data.updatedAt || 0;
-              const localUpdated = Number(localStorage.getItem(STORAGE_PROFILE_NAMES_UPDATED_KEY) || 0);
-              if (incomingNames && typeof incomingNames === "object" && incomingUpdated >= localUpdated) {
+              if (incomingNames && typeof incomingNames === "object" && incomingUpdated >= profileNamesUpdatedAt) {
                 profileNames = { ...profileNames, ...incomingNames };
-                localStorage.setItem(STORAGE_PROFILE_NAMES_KEY, JSON.stringify(profileNames));
-                localStorage.setItem(STORAGE_PROFILE_NAMES_UPDATED_KEY, String(incomingUpdated));
-                updateSidebarProfilesUI();
+                profileNamesUpdatedAt = incomingUpdated;
+              }
+              // Fallback if localStorage had no saved profile choice
+              let hasLocalProfileChoice = false;
+              try {
+                const savedPid = localStorage.getItem(PROFILE_STORAGE_KEY);
+                hasLocalProfileChoice = savedPid === "profile_1" || savedPid === "profile_2";
+              } catch (e) {}
+              if (!hasLocalProfileChoice && (data.activeProfileId === "profile_1" || data.activeProfileId === "profile_2")) {
+                activeProfileId = data.activeProfileId;
               }
               return;
             }
@@ -1697,31 +1639,40 @@
               const pid = data.profileId || docId.replace("profile_progress__", "");
               if (pid === "profile_1" || pid === "profile_2") {
                 const incomingUpdated = data.updatedAt || 0;
-                let localUpdated = 0;
-                try {
-                  const localRaw = localStorage.getItem(getProfileProgressKey(pid));
-                  if (localRaw) localUpdated = JSON.parse(localRaw)?.updatedAt || 0;
-                } catch (e) {}
+                const prevUpdated = remoteProfileProgress[pid]?.updatedAt || 0;
 
-                if (incomingUpdated >= localUpdated) {
-                  try {
-                    localStorage.setItem(
-                      getProfileProgressKey(pid),
-                      JSON.stringify({
-                        activeStoryId: data.activeStoryId || null,
-                        cardStates: data.cardStates || {},
-                        completedStories: data.completedStories || {},
-                        opinionNotes: data.opinionNotes || {},
-                        updatedAt: incomingUpdated
-                      })
-                    );
-                  } catch (e) {}
+                if (incomingUpdated >= prevUpdated) {
+                  remoteProfileProgress[pid] = {
+                    activeStoryId: data.activeStoryId || null,
+                    cardStates: data.cardStates || {},
+                    completedStories: data.completedStories || {},
+                    opinionNotes: data.opinionNotes || {},
+                    updatedAt: incomingUpdated
+                  };
 
-                  if (pid === activeProfileId) {
-                    cardStates = data.cardStates || {};
+                  if (pid === activeProfileId && !snapshot.metadata.hasPendingWrites) {
+                    const activeEl = document.activeElement;
+                    const activeAttemptIdx = activeEl?.dataset?.attemptIdx;
+                    const incomingCardStates = data.cardStates || {};
+
+                    // Preserve in-progress typing in the currently focused attempt input
+                    if (activeAttemptIdx !== undefined && activeStoryId && cardStates[activeStoryId]?.[activeAttemptIdx]) {
+                      if (!incomingCardStates[activeStoryId]) incomingCardStates[activeStoryId] = {};
+                      incomingCardStates[activeStoryId][activeAttemptIdx] = {
+                        ...(incomingCardStates[activeStoryId][activeAttemptIdx] || {}),
+                        attempt: cardStates[activeStoryId][activeAttemptIdx].attempt
+                      };
+                    }
+
+                    cardStates = incomingCardStates;
                     completedStories = data.completedStories || {};
-                    opinionNotes = data.opinionNotes || {};
-                    if (data.activeStoryId) activeStoryId = data.activeStoryId;
+
+                    if (activeEl?.id !== "opinion-scratchpad") {
+                      opinionNotes = data.opinionNotes || {};
+                    }
+                    if (data.activeStoryId) {
+                      pendingActiveStoryId = data.activeStoryId;
+                    }
                   }
                 }
               }
@@ -1749,15 +1700,17 @@
 
           if (foundCloudStory && sharedMap.size > 0) {
             stories = Array.from(sharedMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-            if (!stories.some(s => s.id === activeStoryId)) {
-              activeStoryId = stories[0].id;
-            }
-            saveSharedStoriesLocal();
-            saveProfileProgressLocal();
-            renderStudyView();
-            renderLibraryView();
-            updateSidebarProfilesUI();
           }
+
+          if (pendingActiveStoryId && stories.some(s => s.id === pendingActiveStoryId)) {
+            activeStoryId = pendingActiveStoryId;
+          } else if (!stories.some(s => s.id === activeStoryId)) {
+            activeStoryId = stories[0]?.id || null;
+          }
+
+          renderStudyView();
+          renderLibraryView();
+          updateSidebarProfilesUI();
         },
         (error) => {
           console.error("Firestore snapshot error:", error);
@@ -1805,15 +1758,13 @@
 
     async function syncProfileNamesToFirestore() {
       if (!db || !currentAuthUser || currentAuthUser.isAnonymous) return;
-      const rawUpdated = localStorage.getItem(STORAGE_PROFILE_NAMES_UPDATED_KEY);
-      if (!rawUpdated) return;
-
-      const updatedAt = Number(rawUpdated);
+      const updatedAt = Math.max(profileNamesUpdatedAt, activeProfileUpdatedAt, Date.now());
       try {
         await setDoc(
           doc(db, FIRESTORE_COLLECTION, "profile_meta"),
           {
             docType: "profile_meta",
+            activeProfileId,
             profileNames: {
               profile_1: profileNames.profile_1 || "Profile 1",
               profile_2: profileNames.profile_2 || "Profile 2"
@@ -1823,15 +1774,19 @@
           { merge: true }
         );
       } catch (err) {
-        console.error("Error writing profile names to Firestore:", err);
+        console.error("Error writing profile metadata to Firestore:", err);
       }
     }
 
     async function syncProfileProgressToFirestore(pid) {
-      if (!db || !currentAuthUser || currentAuthUser.isAnonymous) return;
+      if (!db || !currentAuthUser || currentAuthUser.isAnonymous) {
+        hasUnsyncedLocalEdits = true;
+        return;
+      }
 
       let payload;
       if (pid === activeProfileId) {
+        const nowTs = Date.now();
         payload = {
           docType: "profile_progress",
           profileId: pid,
@@ -1839,30 +1794,33 @@
           cardStates,
           completedStories,
           opinionNotes,
-          updatedAt: Date.now()
+          updatedAt: nowTs
+        };
+        remoteProfileProgress[pid] = {
+          activeStoryId,
+          cardStates: JSON.parse(JSON.stringify(cardStates)),
+          completedStories: { ...completedStories },
+          opinionNotes: { ...opinionNotes },
+          updatedAt: nowTs
         };
       } else {
-        try {
-          const raw = localStorage.getItem(getProfileProgressKey(pid));
-          const parsed = raw ? JSON.parse(raw) : {};
-          payload = {
-            docType: "profile_progress",
-            profileId: pid,
-            activeStoryId: parsed.activeStoryId || null,
-            cardStates: parsed.cardStates || {},
-            completedStories: parsed.completedStories || {},
-            opinionNotes: parsed.opinionNotes || {},
-            updatedAt: parsed.updatedAt || Date.now()
-          };
-        } catch (e) {
-          return;
-        }
+        const cached = remoteProfileProgress[pid] || {};
+        payload = {
+          docType: "profile_progress",
+          profileId: pid,
+          activeStoryId: cached.activeStoryId || null,
+          cardStates: cached.cardStates || {},
+          completedStories: cached.completedStories || {},
+          opinionNotes: cached.opinionNotes || {},
+          updatedAt: cached.updatedAt || Date.now()
+        };
       }
 
       updateSidebarSyncBadge("syncing");
       try {
         const docRef = doc(db, FIRESTORE_COLLECTION, `profile_progress__${pid}`);
         await setDoc(docRef, payload, { merge: true });
+        hasUnsyncedLocalEdits = false;
         updateSidebarSyncBadge("synced");
       } catch (err) {
         console.error("Error writing profile progress to Firestore:", err);
@@ -2076,7 +2034,9 @@
       }
 
       const scratchpad = document.getElementById("opinion-scratchpad");
-      scratchpad.value = opinionNotes[story.id] ?? story.opinionNote ?? "";
+      if (document.activeElement !== scratchpad) {
+        scratchpad.value = opinionNotes[story.id] ?? story.opinionNote ?? "";
+      }
       updateOpinionWordCount();
 
       document.getElementById("desk-lib-count").textContent = stories.length;
@@ -2088,6 +2048,13 @@
       const story = getActiveStory();
       const grid = document.getElementById("recall-cards-grid");
       const showAttemptBox = document.getElementById("toggle-attempt-box").checked;
+
+      // Capture active attempt input focus & cursor selection before re-rendering
+      const prevActive = document.activeElement;
+      const restoreIdx = prevActive?.dataset?.attemptIdx !== undefined ? String(prevActive.dataset.attemptIdx) : null;
+      const selStart = restoreIdx !== null ? prevActive.selectionStart : null;
+      const selEnd = restoreIdx !== null ? prevActive.selectionEnd : null;
+
       grid.innerHTML = "";
 
       if (!story.pairs || story.pairs.length === 0) {
@@ -2121,7 +2088,7 @@
 
         const card = document.createElement("div");
         card.id = `recall-card-${idx}`;
-        card.className = `recall-card ${statusClass} ${isFocused ? "recall-card-focused" : ""} p-4 sm:p-6 cursor-pointer select-none`;
+        card.className = `recall-card ${statusClass} ${isFocused ? "recall-card-focused" : ""} p-4 sm:p-6 cursor-pointer`;
 
         card.onclick = (e) => {
           if (e.target.closest("button") || e.target.closest("input")) return;
@@ -2161,13 +2128,17 @@
           </div>
 
           <!-- Optional Self-Check Attempt Input -->
-          <div class="${showAttemptBox ? "mt-4" : "hidden"}">
+          <div class="${showAttemptBox ? "mt-4" : "hidden"}" onclick="event.stopPropagation()">
             <input type="text"
+              data-attempt-idx="${idx}"
               value="${escapeAttr(st.attempt)}"
+              onclick="event.stopPropagation()"
+              onmousedown="event.stopPropagation()"
+              onfocus="focusedIndex = ${idx}"
               oninput="updateCardAttempt(${idx}, this.value)"
-              onkeydown="if(event.key === 'Enter'){ toggleCardReveal(${idx}); }"
+              onkeydown="if(event.key === 'Enter'){ event.preventDefault(); toggleCardReveal(${idx}); }"
               placeholder="Type your English translation before tapping..."
-              class="w-full rounded-xl bg-slate-950/90 border border-slate-800 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none select-text transition" />
+              class="w-full rounded-xl bg-slate-950/90 border border-slate-800 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none select-text cursor-text transition" />
           </div>
 
           <!-- Revealed English Translation Panel -->
@@ -2216,23 +2187,44 @@
             </button>
           </div>
         `;
+        return;
+      }
+
+      if (restoreIdx !== null) {
+        const nextInput = grid.querySelector(`input[data-attempt-idx="${restoreIdx}"]`);
+        if (nextInput) {
+          nextInput.focus();
+          if (typeof selStart === "number" && typeof selEnd === "number") {
+            try {
+              nextInput.setSelectionRange(selStart, selEnd);
+            } catch (e) {}
+          }
+        }
       }
     };
 
     window.toggleCardReveal = function (idx) {
       const story = getActiveStory();
+      if (!story) return;
       const st = getStoryCardState(story.id, idx);
       st.revealed = !st.revealed;
       renderRecallCards();
+      scheduleAutoSaveProgress(250);
     };
 
     let cardProgressDebounce = null;
-    function scheduleAutoSaveProgress() {
+    function scheduleAutoSaveProgress(delayMs = 250) {
       saveProfileProgressLocal();
       clearTimeout(cardProgressDebounce);
       cardProgressDebounce = setTimeout(() => {
         syncProfileProgressToFirestore(activeProfileId);
-      }, 600);
+      }, delayMs);
+    }
+
+    async function flushCloudUploadForActiveProfile() {
+      clearTimeout(cardProgressDebounce);
+      saveProfileProgressLocal();
+      await syncProfileProgressToFirestore(activeProfileId);
     }
 
     window.setCardStatus = function (idx, newStatus) {
@@ -2241,22 +2233,24 @@
       st.status = st.status === newStatus ? "none" : newStatus;
       updateMasteryProgress();
       renderRecallCards();
-      scheduleAutoSaveProgress();
+      flushCloudUploadForActiveProfile();
     };
 
     window.updateCardAttempt = function (idx, value) {
       const story = getActiveStory();
       const st = getStoryCardState(story.id, idx);
       st.attempt = value;
-      scheduleAutoSaveProgress();
+      scheduleAutoSaveProgress(250);
     };
 
     window.revealAllCards = function () {
       const story = getActiveStory();
+      if (!story) return;
       story.pairs.forEach((_, idx) => {
         getStoryCardState(story.id, idx).revealed = true;
       });
       renderRecallCards();
+      flushCloudUploadForActiveProfile();
     };
 
     window.resetAllSentenceStates = function () {
@@ -2267,7 +2261,7 @@
       updateFilterPillsUI();
       updateMasteryProgress();
       renderRecallCards();
-      scheduleAutoSaveProgress();
+      flushCloudUploadForActiveProfile();
       showToast("All cards reset for fresh practice!", "info");
     };
 
@@ -2504,7 +2498,7 @@
       const text = document.getElementById("opinion-scratchpad").value;
       opinionNotes[story.id] = text;
       updateOpinionWordCount();
-      scheduleAutoSaveProgress();
+      scheduleAutoSaveProgress(250);
     };
 
     function updateOpinionWordCount() {
@@ -3012,7 +3006,7 @@
       if (shownCount === 0) {
         grid.innerHTML = `
           <div class="md:col-span-2 p-8 rounded-2xl bg-slate-950/80 border border-slate-800 text-center space-y-3">
-            <p class="text-sm text-slate-300">No stories in this category for <strong>${escapeHTML(profileNames[activeProfileId])}</strong> yet.</p>
+            <p class="text-sm text-slate-300">No stories in this category yet.</p>
             <button onclick="setLibraryFilter('all')" class="touch-target px-4 py-2 rounded-xl text-xs font-bold bg-cyan-600 text-white">
               Show All Stories
             </button>
