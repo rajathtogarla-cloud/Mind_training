@@ -358,8 +358,42 @@
     <!-- Sidebar Scrollable Body -->
     <div class="flex-1 overflow-y-auto p-5 space-y-6">
 
-      <!-- 1. TWO SEPARATE PROFILES -->
-      <div class="space-y-2.5">
+      <!-- 1. ACCOUNT & AUTO-SYNC STATUS (EMAIL INFO + SIGN IN / SIGN OUT) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Account &amp; Cloud Sync</span>
+          <span id="sidebar-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-200 border border-amber-500/30">
+            Cloud Only
+          </span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
+          <div class="space-y-0.5">
+            <p class="text-[11px] text-slate-400">Signed-in Account:</p>
+            <p id="sidebar-auth-email" class="text-xs sm:text-sm font-bold text-white break-all">Not signed in</p>
+            <p id="sidebar-sync-note" class="text-[11px] text-slate-400 pt-1">
+              Sign in to automatically sync shared stories and each profile's progress to Firestore.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <button type="button" onclick="openEmailLoginModal()" id="sidebar-signin-btn"
+              class="touch-target w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white transition flex items-center justify-center gap-1.5">
+              <span>🔐</span>
+              <span>Sign In with Email</span>
+            </button>
+
+            <button type="button" onclick="logoutEmailAuth()" id="sidebar-signout-btn"
+              class="hidden touch-target w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/35 transition flex items-center justify-center gap-1.5">
+              <span>⏻</span>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TWO SEPARATE PROFILES -->
+      <div class="pt-4 border-t border-slate-800 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">Learner Profiles</span>
           <span class="text-[11px] text-slate-400">Shared Stories • Own Progress</span>
@@ -404,7 +438,7 @@
         </div>
       </div>
 
-      <!-- 2. THEME SWITCHER (LIGHT MODE & DARK MODE) -->
+      <!-- 3. THEME SWITCHER (LIGHT MODE & DARK MODE) -->
       <div class="pt-4 border-t border-slate-800 space-y-2.5">
         <span class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Appearance Theme</span>
         <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950 border border-slate-800">
@@ -421,41 +455,50 @@
         </div>
       </div>
 
-      <!-- 3. ACCOUNT & AUTO-SYNC STATUS (EMAIL INFO + SIGN IN / SIGN OUT) -->
-      <div class="pt-4 border-t border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Account &amp; Cloud Sync</span>
-          <span id="sidebar-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-200 border border-amber-500/30">
-            Cloud Only
-          </span>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
-          <div class="space-y-0.5">
-            <p class="text-[11px] text-slate-400">Signed-in Account:</p>
-            <p id="sidebar-auth-email" class="text-xs sm:text-sm font-bold text-white break-all">Not signed in</p>
-            <p id="sidebar-sync-note" class="text-[11px] text-slate-400 pt-1">
-              Sign in to automatically sync shared stories and each profile's progress to Firestore.
-            </p>
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <button type="button" onclick="openEmailLoginModal()" id="sidebar-signin-btn"
-              class="touch-target w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white transition flex items-center justify-center gap-1.5">
-              <span>🔐</span>
-              <span>Sign In with Email</span>
-            </button>
-
-            <button type="button" onclick="logoutEmailAuth()" id="sidebar-signout-btn"
-              class="hidden touch-target w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/35 transition flex items-center justify-center gap-1.5">
-              <span>⏻</span>
-              <span>Sign Out</span>
-            </button>
-          </div>
+      <!-- 4. SPEECH SPEED CONTROLS -->
+      <div class="pt-4 border-t border-slate-800 space-y-2.5">
+        <span class="block text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">Playback Speed</span>
+        <div class="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800">
+          <button type="button" onclick="setSpeechRate(0.75)" id="rate-0.75"
+            class="rate-btn touch-target py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+            0.75x
+          </button>
+          <button type="button" onclick="setSpeechRate(1)" id="rate-1"
+            class="rate-btn touch-target py-2 rounded-lg text-xs font-extrabold transition bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
+            1x
+          </button>
+          <button type="button" onclick="setSpeechRate(1.5)" id="rate-1.5"
+            class="rate-btn touch-target py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+            1.5x
+          </button>
+          <button type="button" onclick="setSpeechRate(2)" id="rate-2"
+            class="rate-btn touch-target py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+            2x
+          </button>
         </div>
       </div>
 
-      <!-- 4. EXPORT / IMPORT JSON BACKUP -->
+      <!-- 5. SPEECH VOICE ENGINE (CLOUD VS BROWSER / DEVICE) -->
+      <div class="pt-4 border-t border-slate-800 space-y-2.5">
+        <span class="block text-[11px] font-extrabold uppercase tracking-wider text-violet-300">Speech Engine</span>
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950 border border-slate-800">
+          <button type="button" onclick="setSpeechEngine('cloud')" id="engine-btn-cloud"
+            class="touch-target py-2 px-2.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
+            <span>☁️</span>
+            <span>Cloud Voice</span>
+          </button>
+          <button type="button" onclick="setSpeechEngine('browser')" id="engine-btn-browser"
+            class="touch-target py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white">
+            <span>💻</span>
+            <span>Device Speech</span>
+          </button>
+        </div>
+        <p id="speech-engine-note" class="text-[11px] text-slate-400">
+          Streams audio from the cloud so Telugu &amp; English speak even if no voice pack is installed.
+        </p>
+      </div>
+
+      <!-- 6. EXPORT / IMPORT JSON BACKUP -->
       <div class="pt-4 border-t border-slate-800 space-y-2.5">
         <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-300">Backup &amp; Restore JSON</span>
         <div class="grid grid-cols-2 gap-2">
@@ -497,13 +540,6 @@
               <span id="study-sentence-count-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-200 border border-amber-500/30">
                 9 Sentences
               </span>
-              <!-- Speech Rate Selector -->
-              <div class="inline-flex items-center gap-1 bg-slate-950/90 px-2 py-0.5 rounded-full border border-slate-800 text-[11px]">
-                <span class="text-slate-400">🔊 Speed:</span>
-                <button onclick="setSpeechRate(0.75)" id="rate-0.75" class="rate-btn px-1.5 py-0.5 rounded-full font-bold text-slate-400 hover:text-white">0.75x</button>
-                <button onclick="setSpeechRate(1)" id="rate-1" class="rate-btn px-1.5 py-0.5 rounded-full font-bold bg-cyan-600 text-white">1x</button>
-                <button onclick="setSpeechRate(1.15)" id="rate-1.15" class="rate-btn px-1.5 py-0.5 rounded-full font-bold text-slate-400 hover:text-white">1.15x</button>
-              </div>
             </div>
 
             <h2 id="study-story-title" class="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
@@ -660,10 +696,21 @@
                   <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                   తెలుగు కథ (Full Telugu Story)
                 </span>
-                <button onclick="copyTextById('display-full-telugu', 'Full Telugu story')"
-                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#0f1626] hover:bg-slate-800 text-amber-200 border border-amber-500/25 transition">
-                  Copy
-                </button>
+                <div class="flex items-center gap-1.5">
+                  <button id="full-telugu-listen-btn" onclick="toggleFullStorySpeech('telugu', this)"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-500/30 transition flex items-center gap-1">
+                    <span>🔊 Listen</span>
+                  </button>
+                  <button id="full-telugu-stop-btn" onclick="stopAllSpeech()"
+                    class="hidden px-2 py-1 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-500/35 transition flex items-center gap-1"
+                    title="Stop Audio">
+                    <span>⏹ Stop</span>
+                  </button>
+                  <button onclick="copyTextById('display-full-telugu', 'Full Telugu story')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#0f1626] hover:bg-slate-800 text-amber-200 border border-amber-500/25 transition">
+                    Copy
+                  </button>
+                </div>
               </div>
               <p id="display-full-telugu" class="telugu-text text-base sm:text-lg text-slate-100 whitespace-pre-line"></p>
             </div>
@@ -676,7 +723,7 @@
                   Full English Story
                 </span>
                 <div class="flex items-center gap-1.5">
-                  <button id="full-story-listen-btn" onclick="toggleFullStorySpeech(this)"
+                  <button id="full-story-listen-btn" onclick="toggleFullStorySpeech('english', this)"
                     class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-500/30 transition flex items-center gap-1">
                     <span>🔊 Listen</span>
                   </button>
@@ -876,19 +923,23 @@
         </div>
 
         <!-- Auto-Translate & Split Toolbar (Full-Width Above Split-Pane for Symmetrical Alignment) -->
-        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <p class="text-xs text-slate-300">
-            <span class="text-amber-300 font-bold">Optional Auto-Fill:</span> Paste your English story below, then auto-translate to Telugu &amp; generate editable sentence cards—or fill both boxes manually.
+            <span class="text-amber-300 font-bold">Optional Auto-Fill:</span> Paste either your <strong>English</strong> or <strong>Telugu</strong> story below, then auto-translate &amp; split into editable Telugu → English sentence cards.
           </p>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <select id="auto-split-mode"
-              class="rounded-lg bg-[#0f1626] border border-slate-700 text-xs font-semibold text-slate-200 py-2 outline-none focus:border-cyan-400">
+              class="rounded-lg bg-[#0f1626] border border-slate-700 text-xs font-semibold text-slate-200 px-2.5 py-2 outline-none focus:border-cyan-400">
               <option value="chunk" selected>Smart Short Chunks (Punctuation &amp; Conjunctions)</option>
               <option value="sentence">Full Sentences (. ! ?)</option>
             </select>
             <button type="button" id="auto-translate-split-btn" onclick="autoTranslateAndSplitEnglish()"
               class="touch-target px-3.5 py-2 rounded-lg text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-slate-950 shadow-sm transition flex items-center gap-1.5">
-              <span>✨ Auto-Translate &amp; Split to Telugu</span>
+              <span>✨ EN → TE Split</span>
+            </button>
+            <button type="button" id="auto-translate-split-te-btn" onclick="autoTranslateAndSplitTelugu()"
+              class="touch-target px-3.5 py-2 rounded-lg text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white shadow-sm transition flex items-center gap-1.5">
+              <span>✨ TE → EN Split</span>
             </button>
           </div>
         </div>
@@ -1219,7 +1270,26 @@
     let focusedIndex = 0;
 
     // Speech Synthesis State
-    let speechRate = 1;
+    const SPEECH_RATE_STORAGE_KEY = "kathavani_speech_rate_v1";
+    const SPEECH_ENGINE_STORAGE_KEY = "kathavani_speech_engine_v1";
+
+    let speechRate = (() => {
+      try {
+        const saved = parseFloat(localStorage.getItem(SPEECH_RATE_STORAGE_KEY));
+        return [0.75, 1, 1.5, 2].includes(saved) ? saved : 1;
+      } catch (e) {
+        return 1;
+      }
+    })();
+
+    let speechEngine = (() => {
+      try {
+        const saved = localStorage.getItem(SPEECH_ENGINE_STORAGE_KEY);
+        return saved === "browser" ? "browser" : "cloud";
+      } catch (e) {
+        return "cloud";
+      }
+    })(); // 'cloud' | 'browser' 
 
     // Timer State
     let timerMode = "stopwatch"; // 'stopwatch' | '1min' | '2min'
@@ -1239,6 +1309,7 @@
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       initTheme();
+      initSpeechControls();
       loadSharedStories();
       loadProfileProgress(activeProfileId);
       renderStudyView();
@@ -2114,10 +2185,17 @@
               ` : ""}
             </div>
 
-            <button type="button" onclick="toggleCardReveal(${idx})"
-              class="touch-target px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${st.revealed ? "bg-slate-800 text-slate-200 hover:bg-slate-700" : "bg-cyan-500/20 text-cyan-200 border border-cyan-500/30 hover:bg-cyan-600/35"}">
-              ${st.revealed ? "Hide English" : "Reveal English"}
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="speakTeluguSentenceByIndex(${idx}, this)"
+                class="touch-target px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-500/30 transition flex items-center gap-1"
+                title="Listen to Telugu sentence">
+                <span>🔊 Telugu</span>
+              </button>
+              <button type="button" onclick="toggleCardReveal(${idx})"
+                class="touch-target px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${st.revealed ? "bg-slate-800 text-slate-200 hover:bg-slate-700" : "bg-cyan-500/20 text-cyan-200 border border-cyan-500/30 hover:bg-cyan-600/35"}">
+                ${st.revealed ? "Hide English" : "Reveal English"}
+              </button>
+            </div>
           </div>
 
           <!-- Small Telugu Sentence -->
@@ -2386,80 +2464,330 @@
     };
 
     // =========================================================================
-    // WEB SPEECH API (ENGLISH PRONUNCIATION + PAUSE/RESUME)
+    // CLOUD TTS (TELUGU) + WEB SPEECH API (ENGLISH / FALLBACK)
     // =========================================================================
     let isFullStoryPlaying = false;
     let isFullStoryPaused = false;
+    let activeFullStoryLang = null; // 'english' | 'telugu' | null
+
+    // Cloud Audio Queue state for chunked Telugu MP3 playback
+    let activeCloudAudio = null;
+    let cloudAudioQueue = [];
+    let cloudQueueIndex = 0;
+    let cloudPlaybackToken = 0;
+    let activeCloudBtnEl = null;
+    let activeCloudRingClass = null;
+
+    function splitTextForCloudTTS(text, maxLen = 175) {
+      const cleaned = (text || "").replace(/\s+/g, " ").trim();
+      if (!cleaned) return [];
+      const sentences = cleaned.match(/[^.!?।;,]+[.!?।;,]*/g) || [cleaned];
+      const chunks = [];
+      let current = "";
+
+      for (const s of sentences) {
+        const piece = s.trim();
+        if (!piece) continue;
+        if ((current + " " + piece).trim().length <= maxLen) {
+          current = (current + " " + piece).trim();
+        } else {
+          if (current) chunks.push(current);
+          if (piece.length <= maxLen) {
+            current = piece;
+          } else {
+            const words = piece.split(" ");
+            let sub = "";
+            for (const w of words) {
+              if ((sub + " " + w).trim().length <= maxLen) {
+                sub = (sub + " " + w).trim();
+              } else {
+                if (sub) chunks.push(sub);
+                sub = w;
+              }
+            }
+            current = sub;
+          }
+        }
+      }
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    function buildCloudTTSUrl(text, lang = "te") {
+      return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(lang)}&q=${encodeURIComponent(text)}`;
+    }
+
+    function stopCloudAudio() {
+      cloudPlaybackToken++;
+      if (activeCloudAudio) {
+        try {
+          activeCloudAudio.pause();
+          activeCloudAudio.src = "";
+        } catch (e) {}
+        activeCloudAudio = null;
+      }
+      cloudAudioQueue = [];
+      cloudQueueIndex = 0;
+      if (activeCloudBtnEl && activeCloudRingClass) {
+        activeCloudBtnEl.classList.remove("ring-2", activeCloudRingClass);
+      }
+      activeCloudBtnEl = null;
+      activeCloudRingClass = null;
+    }
+
+    function playCloudAudioQueue(chunks, lang, btnEl = null, ringClass = "ring-cyan-400", isFullStory = false) {
+      stopCloudAudio();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      resetFullStoryListenUI();
+
+      if (!chunks || !chunks.length) return;
+
+      const myToken = ++cloudPlaybackToken;
+      cloudAudioQueue = chunks;
+      cloudQueueIndex = 0;
+      activeCloudBtnEl = btnEl;
+      activeCloudRingClass = ringClass;
+
+      if (isFullStory) {
+        isFullStoryPlaying = true;
+        isFullStoryPaused = false;
+        activeFullStoryLang = lang === "te" ? "telugu" : "english";
+        if (btnEl) {
+          btnEl.innerHTML = "<span>⏸ Pause</span>";
+          btnEl.classList.add("ring-2", ringClass);
+        }
+        document.getElementById(activeFullStoryLang === "telugu" ? "full-telugu-stop-btn" : "full-story-stop-btn")?.classList.remove("hidden");
+      } else if (btnEl) {
+        btnEl.classList.add("ring-2", ringClass);
+      }
+
+      const playNext = () => {
+        if (myToken !== cloudPlaybackToken) return;
+        if (cloudQueueIndex >= cloudAudioQueue.length) {
+          stopCloudAudio();
+          if (isFullStory) resetFullStoryListenUI();
+          return;
+        }
+        const chunkText = cloudAudioQueue[cloudQueueIndex++];
+        const audio = new Audio(buildCloudTTSUrl(chunkText, lang));
+        audio.playbackRate = speechRate;
+        activeCloudAudio = audio;
+
+        audio.onended = () => {
+          if (myToken !== cloudPlaybackToken) return;
+          playNext();
+        };
+        audio.onerror = () => {
+          if (myToken !== cloudPlaybackToken) return;
+          stopCloudAudio();
+          if (isFullStory) resetFullStoryListenUI();
+          showToast("Cloud Telugu audio could not be loaded (check internet or browser policy).", "error");
+        };
+
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            if (myToken !== cloudPlaybackToken) return;
+            stopCloudAudio();
+            if (isFullStory) resetFullStoryListenUI();
+            showToast("Cloud Telugu audio blocked or offline. Check internet connection.", "error");
+          });
+        }
+      };
+
+      playNext();
+    }
 
     function resetFullStoryListenUI() {
       isFullStoryPlaying = false;
       isFullStoryPaused = false;
-      const listenBtn = document.getElementById("full-story-listen-btn");
-      const stopBtn = document.getElementById("full-story-stop-btn");
-      if (listenBtn) {
-        listenBtn.innerHTML = "<span>🔊 Listen</span>";
-        listenBtn.classList.remove("ring-2", "ring-amber-400");
+      activeFullStoryLang = null;
+
+      const engBtn = document.getElementById("full-story-listen-btn");
+      const engStopBtn = document.getElementById("full-story-stop-btn");
+      if (engBtn) {
+        engBtn.innerHTML = "<span>🔊 Listen</span>";
+        engBtn.classList.remove("ring-2", "ring-amber-400");
       }
-      if (stopBtn) {
-        stopBtn.classList.add("hidden");
+      if (engStopBtn) {
+        engStopBtn.classList.add("hidden");
+      }
+
+      const teBtn = document.getElementById("full-telugu-listen-btn");
+      const teStopBtn = document.getElementById("full-telugu-stop-btn");
+      if (teBtn) {
+        teBtn.innerHTML = "<span>🔊 Listen</span>";
+        teBtn.classList.remove("ring-2", "ring-cyan-400");
+      }
+      if (teStopBtn) {
+        teStopBtn.classList.add("hidden");
       }
     }
 
     window.stopAllSpeech = function () {
+      stopCloudAudio();
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
       resetFullStoryListenUI();
     };
 
-    window.setSpeechRate = function (rate) {
-      speechRate = rate;
-      [0.75, 1, 1.15].forEach((r) => {
+    function findPreferredVoice(langTag) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const normalized = langTag.toLowerCase();
+      const prefix = normalized.split("-")[0];
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase() === normalized) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+        null
+      );
+    }
+
+    function initSpeechControls() {
+      applySpeechRateUI(speechRate);
+      applySpeechEngineUI(speechEngine);
+    }
+
+    function applySpeechRateUI(rate) {
+      [0.75, 1, 1.5, 2].forEach((r) => {
         const btn = document.getElementById(`rate-${r}`);
+        if (!btn) return;
         if (r === rate) {
-          btn.className = "rate-btn px-1.5 py-0.5 rounded-full font-bold bg-cyan-600 text-white";
+          btn.className = "rate-btn touch-target py-2 rounded-lg text-xs font-extrabold transition bg-gradient-to-r from-cyan-500 to-indigo-600 text-white";
         } else {
-          btn.className = "rate-btn px-1.5 py-0.5 rounded-full font-bold text-slate-400 hover:text-white";
+          btn.className = "rate-btn touch-target py-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
         }
       });
+    }
+
+    function applySpeechEngineUI(engine) {
+      const cloudBtn = document.getElementById("engine-btn-cloud");
+      const browserBtn = document.getElementById("engine-btn-browser");
+      const noteEl = document.getElementById("speech-engine-note");
+      if (engine === "browser") {
+        if (browserBtn) browserBtn.className = "touch-target py-2 px-2.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white";
+        if (cloudBtn) cloudBtn.className = "touch-target py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white";
+        if (noteEl) noteEl.textContent = "Uses your browser/device's built-in offline voices (requires a Telugu voice pack installed on the device).";
+      } else {
+        if (cloudBtn) cloudBtn.className = "touch-target py-2 px-2.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white";
+        if (browserBtn) browserBtn.className = "touch-target py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white";
+        if (noteEl) noteEl.textContent = "Streams audio from the cloud so Telugu & English speak even if no voice pack is installed.";
+      }
+    }
+
+    window.setSpeechRate = function (rate) {
+      speechRate = rate;
+      try {
+        localStorage.setItem(SPEECH_RATE_STORAGE_KEY, String(rate));
+      } catch (e) {}
+      if (activeCloudAudio) {
+        activeCloudAudio.playbackRate = rate;
+      }
+      applySpeechRateUI(rate);
     };
 
-    window.toggleFullStorySpeech = function (btnEl) {
+    window.setSpeechEngine = function (engine) {
+      const next = engine === "browser" ? "browser" : "cloud";
+      if (next !== speechEngine) {
+        stopAllSpeech();
+      }
+      speechEngine = next;
+      try {
+        localStorage.setItem(SPEECH_ENGINE_STORAGE_KEY, next);
+      } catch (e) {}
+      applySpeechEngineUI(next);
+      showToast(next === "cloud" ? "Speech engine set to Cloud Voice" : "Speech engine set to Device Speech", "info");
+    };
+
+    window.toggleFullStorySpeech = function (langOrBtn, maybeBtn = null) {
+      const lang = typeof langOrBtn === "string" ? langOrBtn : "english";
+      const btnEl = maybeBtn || (typeof langOrBtn !== "string" ? langOrBtn : null);
+      const isTelugu = lang === "telugu";
+      const useCloud = speechEngine === "cloud";
+
+      // Pause / Resume for active playback
+      if (isFullStoryPlaying && activeFullStoryLang === lang) {
+        if (useCloud && activeCloudAudio) {
+          if (!isFullStoryPaused) {
+            activeCloudAudio.pause();
+            isFullStoryPaused = true;
+            if (btnEl) btnEl.innerHTML = "<span>▶ Resume</span>";
+          } else {
+            activeCloudAudio.play().catch(() => {});
+            isFullStoryPaused = false;
+            if (btnEl) btnEl.innerHTML = "<span>⏸ Pause</span>";
+          }
+          return;
+        }
+        if (!useCloud && "speechSynthesis" in window) {
+          if (!isFullStoryPaused) {
+            window.speechSynthesis.pause();
+            isFullStoryPaused = true;
+            if (btnEl) btnEl.innerHTML = "<span>▶ Resume</span>";
+          } else {
+            window.speechSynthesis.resume();
+            isFullStoryPaused = false;
+            if (btnEl) btnEl.innerHTML = "<span>⏸ Pause</span>";
+          }
+          return;
+        }
+      }
+
+      const sourceId = isTelugu ? "display-full-telugu" : "display-full-english";
+      const text = document.getElementById(sourceId)?.textContent.trim() || "";
+      if (!text) return;
+
+      const ringClass = isTelugu ? "ring-cyan-400" : "ring-amber-400";
+
+      if (useCloud) {
+        const chunks = splitTextForCloudTTS(text, 175);
+        playCloudAudioQueue(chunks, isTelugu ? "te" : "en", btnEl, ringClass, true);
+        return;
+      }
+
+      // Device / Browser Speech Engine
       if (!("speechSynthesis" in window)) {
         showToast("Speech synthesis is not supported in this browser.", "error");
         return;
       }
 
-      if (isFullStoryPlaying && !isFullStoryPaused) {
-        window.speechSynthesis.pause();
-        isFullStoryPaused = true;
-        btnEl.innerHTML = "<span>▶ Resume</span>";
-        return;
-      }
-
-      if (isFullStoryPlaying && isFullStoryPaused) {
-        window.speechSynthesis.resume();
-        isFullStoryPaused = false;
-        btnEl.innerHTML = "<span>⏸ Pause</span>";
-        return;
-      }
-
-      const text = document.getElementById("display-full-english").textContent.trim();
-      if (!text) return;
-
+      stopCloudAudio();
       window.speechSynthesis.cancel();
+      resetFullStoryListenUI();
+
+      const langTag = isTelugu ? "te-IN" : "en-US";
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-US";
+      utterance.lang = langTag;
       utterance.rate = speechRate;
+
+      const matchedVoice = findPreferredVoice(langTag);
+      if (matchedVoice) {
+        utterance.voice = matchedVoice;
+      } else if (isTelugu && (window.speechSynthesis.getVoices() || []).length > 0) {
+        showToast("No Telugu voice installed on this device. Switch to Cloud Voice in the sidebar.", "info");
+      }
 
       isFullStoryPlaying = true;
       isFullStoryPaused = false;
-      btnEl.innerHTML = "<span>⏸ Pause</span>";
-      btnEl.classList.add("ring-2", "ring-amber-400");
-      document.getElementById("full-story-stop-btn")?.classList.remove("hidden");
+      activeFullStoryLang = lang;
+
+      if (btnEl) {
+        btnEl.innerHTML = "<span>⏸ Pause</span>";
+        btnEl.classList.add("ring-2", ringClass);
+      }
+      document.getElementById(isTelugu ? "full-telugu-stop-btn" : "full-story-stop-btn")?.classList.remove("hidden");
 
       utterance.onend = () => resetFullStoryListenUI();
-      utterance.onerror = () => resetFullStoryListenUI();
+      utterance.onerror = () => {
+        resetFullStoryListenUI();
+        if (isTelugu) {
+          showToast("Device Telugu speech failed. Switch Speech Engine to Cloud Voice in the sidebar.", "error");
+        }
+      };
 
       window.speechSynthesis.speak(utterance);
     };
@@ -2470,23 +2798,69 @@
       speakEnglishText(story.pairs[idx].english, btnEl);
     };
 
-    window.speakEnglishText = function (text, btnEl = null) {
+    window.speakTeluguSentenceByIndex = function (idx, btnEl = null) {
+      const story = getActiveStory();
+      if (!story || !story.pairs || !story.pairs[idx]) return;
+      speakTeluguText(story.pairs[idx].telugu, btnEl);
+    };
+
+    function speakWithDeviceVoice(text, langTag, btnEl = null, ringClass = "ring-amber-400") {
       if (!("speechSynthesis" in window)) {
         showToast("Speech synthesis is not supported in this browser.", "error");
         return;
       }
+      const clean = (text || "").trim();
+      if (!clean) return;
+
+      stopCloudAudio();
       window.speechSynthesis.cancel();
       resetFullStoryListenUI();
 
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-US";
+      const isTelugu = langTag.toLowerCase().startsWith("te");
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.lang = langTag;
       utterance.rate = speechRate;
+
+      const matchedVoice = findPreferredVoice(langTag);
+      if (matchedVoice) {
+        utterance.voice = matchedVoice;
+      } else if (isTelugu && (window.speechSynthesis.getVoices() || []).length > 0) {
+        showToast("No Telugu voice installed on this device. Switch to Cloud Voice in the sidebar.", "info");
+      }
+
       if (btnEl) {
-        btnEl.classList.add("ring-2", "ring-amber-400");
-        utterance.onend = () => btnEl.classList.remove("ring-2", "ring-amber-400");
-        utterance.onerror = () => btnEl.classList.remove("ring-2", "ring-amber-400");
+        btnEl.classList.add("ring-2", ringClass);
+        utterance.onend = () => btnEl.classList.remove("ring-2", ringClass);
+        utterance.onerror = () => {
+          btnEl.classList.remove("ring-2", ringClass);
+          if (isTelugu) {
+            showToast("Device Telugu speech failed. Switch Speech Engine to Cloud Voice in the sidebar.", "error");
+          }
+        };
       }
       window.speechSynthesis.speak(utterance);
+    }
+
+    window.speakEnglishText = function (text, btnEl = null) {
+      const clean = (text || "").trim();
+      if (!clean) return;
+      if (speechEngine === "cloud") {
+        const chunks = splitTextForCloudTTS(clean, 175);
+        playCloudAudioQueue(chunks, "en", btnEl, "ring-amber-400", false);
+        return;
+      }
+      speakWithDeviceVoice(clean, "en-US", btnEl, "ring-amber-400");
+    };
+
+    window.speakTeluguText = function (text, btnEl = null) {
+      const clean = (text || "").trim();
+      if (!clean) return;
+      if (speechEngine === "cloud") {
+        const chunks = splitTextForCloudTTS(clean, 175);
+        playCloudAudioQueue(chunks, "te", btnEl, "ring-cyan-400", false);
+        return;
+      }
+      speakWithDeviceVoice(clean, "te-IN", btnEl, "ring-cyan-400");
     };
 
     // =========================================================================
@@ -2752,7 +3126,55 @@
       return segments;
     }
 
-    async function translateEnglishToTelugu(text) {
+    function splitTeluguSentenceIntoShortChunks(sentence) {
+      const cleaned = sentence.trim();
+      if (!cleaned) return [];
+
+      const semiParts = cleaned.split(/(?<=;)\s+/g).map(p => p.trim()).filter(Boolean);
+      const chunks = [];
+
+      const teConjPattern = /(,\s+(?:మరియు|కానీ|అందుకే|ఎందుకంటే|అయితే|లేదా|అప్పుడు|కాబట్టి|అయినా|అదేవిధంగా))/g;
+
+      for (const part of semiParts) {
+        const marked = part.replace(teConjPattern, "<SPLIT>$1");
+        const rawChunks = marked.split("<SPLIT>").map(c => c.trim()).filter(Boolean);
+
+        for (const rc of rawChunks) {
+          const wordCount = rc.split(/\s+/).filter(Boolean).length;
+          if (chunks.length > 0 && wordCount <= 2) {
+            chunks[chunks.length - 1] = `${chunks[chunks.length - 1]} ${rc}`.trim();
+          } else {
+            chunks.push(rc);
+          }
+        }
+      }
+
+      return chunks;
+    }
+
+    function buildTeluguSegments(fullTelugu, mode) {
+      const paragraphs = fullTelugu
+        .split(/\n+/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      const segments = [];
+      for (const para of paragraphs) {
+        const sentences = para.match(/[^.!?।]+(?:[.!?।]+["'”’\)\]]*)?/g) || [];
+        for (const rawSent of sentences) {
+          const sent = rawSent.trim();
+          if (!sent) continue;
+          if (mode === "chunk") {
+            segments.push(...splitTeluguSentenceIntoShortChunks(sent));
+          } else {
+            segments.push(sent);
+          }
+        }
+      }
+      return segments;
+    }
+
+    async function translateText(text, sourceLang, targetLang) {
       const trimmed = (text || "").trim();
       if (!trimmed) return "";
 
@@ -2772,7 +3194,7 @@
 
       const translatedBlocks = [];
       for (const block of blocks) {
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=te&dt=t&q=${encodeURIComponent(block)}`;
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(block)}`;
         const response = await fetch(url);
         if (!response.ok) {
           throw new Error(`Translation HTTP ${response.status}`);
@@ -2790,11 +3212,20 @@
       return translatedBlocks.join("\n");
     }
 
+    async function translateEnglishToTelugu(text) {
+      return translateText(text, "en", "te");
+    }
+
+    async function translateTeluguToEnglish(text) {
+      return translateText(text, "te", "en");
+    }
+
     window.autoTranslateAndSplitEnglish = async function () {
       const englishEl = document.getElementById("form-full-english");
       const teluguEl = document.getElementById("form-full-telugu");
       const mode = document.getElementById("auto-split-mode").value;
       const btn = document.getElementById("auto-translate-split-btn");
+      const otherBtn = document.getElementById("auto-translate-split-te-btn");
 
       const fullEnglish = englishEl.value.trim();
       if (!fullEnglish) {
@@ -2810,6 +3241,7 @@
 
       const originalBtnHTML = btn.innerHTML;
       btn.disabled = true;
+      if (otherBtn) otherBtn.disabled = true;
       btn.innerHTML = "<span>⏳ Translating...</span>";
 
       try {
@@ -2844,6 +3276,68 @@
         showToast("Auto-translate failed (check internet or rate limit). You can paste manually anytime.", "error");
       } finally {
         btn.disabled = false;
+        if (otherBtn) otherBtn.disabled = false;
+        btn.innerHTML = originalBtnHTML;
+      }
+    };
+
+    window.autoTranslateAndSplitTelugu = async function () {
+      const englishEl = document.getElementById("form-full-english");
+      const teluguEl = document.getElementById("form-full-telugu");
+      const mode = document.getElementById("auto-split-mode").value;
+      const btn = document.getElementById("auto-translate-split-te-btn");
+      const otherBtn = document.getElementById("auto-translate-split-btn");
+
+      const fullTelugu = teluguEl.value.trim();
+      if (!fullTelugu) {
+        showToast("Please paste the Full Telugu Story first.", "error");
+        return;
+      }
+
+      const teluguSegments = buildTeluguSegments(fullTelugu, mode);
+      if (teluguSegments.length === 0) {
+        showToast("Could not detect Telugu sentences to split.", "error");
+        return;
+      }
+
+      const originalBtnHTML = btn.innerHTML;
+      btn.disabled = true;
+      if (otherBtn) otherBtn.disabled = true;
+      btn.innerHTML = "<span>⏳ Translating...</span>";
+
+      try {
+        const fullEnglish = await translateTeluguToEnglish(fullTelugu);
+        if (fullEnglish) {
+          englishEl.value = fullEnglish;
+        }
+
+        const englishSegments = [];
+        for (let i = 0; i < teluguSegments.length; i++) {
+          btn.innerHTML = `<span>⏳ Translating ${i + 1}/${teluguSegments.length}...</span>`;
+          const eSeg = await translateTeluguToEnglish(teluguSegments[i]);
+          englishSegments.push(eSeg || "(English translation missing)");
+          if (i < teluguSegments.length - 1) {
+            await new Promise(resolve => setTimeout(resolve, 140));
+          }
+        }
+
+        const container = document.getElementById("builder-rows-container");
+        container.innerHTML = "";
+        for (let i = 0; i < teluguSegments.length; i++) {
+          appendPairRow(teluguSegments[i], englishSegments[i]);
+        }
+
+        document.getElementById("bulk-telugu-input").value = teluguSegments.join("\n");
+        document.getElementById("bulk-english-input").value = englishSegments.join("\n");
+        setBuilderInputMode("rows");
+
+        showToast(`Created ${teluguSegments.length} Telugu → English cards! Review & save.`, "success");
+      } catch (err) {
+        console.error("Auto-translate error:", err);
+        showToast("Auto-translate failed (check internet or rate limit). You can paste manually anytime.", "error");
+      } finally {
+        btn.disabled = false;
+        if (otherBtn) otherBtn.disabled = false;
         btn.innerHTML = originalBtnHTML;
       }
     };
