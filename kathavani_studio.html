@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
   <title>KathaVani Studio — Telugu to English Story & Active Recall</title>
 
   <!-- Google Fonts: Plus Jakarta Sans (Headings), Inter (English Body), Noto Sans Telugu (Crisp Telugu Script) -->
@@ -2513,8 +2514,8 @@
       return chunks;
     }
 
-    function buildCloudTTSUrl(text, lang = "te") {
-      return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(lang)}&q=${encodeURIComponent(text)}`;
+    function buildCloudTTSUrl(text, lang = "te", client = "tw-ob") {
+      return `https://translate.google.com/translate_tts?ie=UTF-8&client=${client}&tl=${encodeURIComponent(lang)}&q=${encodeURIComponent(text)}`;
     }
 
     function stopCloudAudio() {
@@ -2571,30 +2572,52 @@
           return;
         }
         const chunkText = cloudAudioQueue[cloudQueueIndex++];
-        const audio = new Audio(buildCloudTTSUrl(chunkText, lang));
-        audio.playbackRate = speechRate;
-        activeCloudAudio = audio;
-
-        audio.onended = () => {
-          if (myToken !== cloudPlaybackToken) return;
-          playNext();
-        };
-        audio.onerror = () => {
-          if (myToken !== cloudPlaybackToken) return;
-          stopCloudAudio();
-          if (isFullStory) resetFullStoryListenUI();
-          showToast("Cloud Telugu audio could not be loaded (check internet or browser policy).", "error");
-        };
-
-        const p = audio.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(() => {
-            if (myToken !== cloudPlaybackToken) return;
+        const fullTextFallback = chunks.join(" ");
+        const tryPlayChunk = (clientIdx = 0) => {
+          const clients = ["tw-ob", "gtx"];
+          if (clientIdx >= clients.length) {
             stopCloudAudio();
             if (isFullStory) resetFullStoryListenUI();
-            showToast("Cloud Telugu audio blocked or offline. Check internet connection.", "error");
-          });
-        }
+            if ("speechSynthesis" in window) {
+              const fallbackLang = lang === "te" ? "te-IN" : "en-US";
+              const fallbackVoice = findPreferredVoice(fallbackLang);
+              if (fallbackVoice || lang !== "te") {
+                showToast("Cloud audio blocked — switching to Device Speech.", "info");
+                speakWithDeviceVoice(fullTextFallback, fallbackLang, btnEl, ringClass);
+                return;
+              }
+            }
+            showToast("Cloud audio could not be loaded (check internet or browser policy).", "error");
+            return;
+          }
+
+          const audio = new Audio();
+          audio.referrerPolicy = "no-referrer";
+          audio.src = buildCloudTTSUrl(chunkText, lang, clients[clientIdx]);
+          audio.playbackRate = speechRate;
+          activeCloudAudio = audio;
+
+          let handled = false;
+          const fail = () => {
+            if (handled || myToken !== cloudPlaybackToken) return;
+            handled = true;
+            tryPlayChunk(clientIdx + 1);
+          };
+
+          audio.onended = () => {
+            if (handled || myToken !== cloudPlaybackToken) return;
+            handled = true;
+            playNext();
+          };
+          audio.onerror = fail;
+
+          const p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(fail);
+          }
+        };
+
+        tryPlayChunk(0);
       };
 
       playNext();
