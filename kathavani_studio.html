@@ -1891,7 +1891,7 @@
       updateSidebarSyncBadge("syncing");
       try {
         const docRef = doc(db, FIRESTORE_COLLECTION, `profile_progress__${pid}`);
-        await setDoc(docRef, payload, { merge: true });
+        await setDoc(docRef, payload);
         hasUnsyncedLocalEdits = false;
         updateSidebarSyncBadge("synced");
       } catch (err) {
