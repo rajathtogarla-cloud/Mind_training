@@ -776,7 +776,7 @@
                 <span>⚏ 1-Col / 2-Col</span>
               </button>
 
-              <button onclick="revealAllCards()"
+              <button id="reveal-all-btn" onclick="revealAllCards()"
                 class="touch-target px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-500/30 transition">
                 👁 Reveal All
               </button>
@@ -789,17 +789,17 @@
               class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
               All Sentences
             </button>
-            <button onclick="setCardFilter('unrevealed')" id="filter-unrevealed"
+            <button onclick="setCardFilter('mastered')" id="filter-mastered"
               class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white">
-              Unrevealed
+              Mastered
+            </button>
+            <button onclick="setCardFilter('unmastered')" id="filter-unmastered"
+              class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white">
+              Unmastered
             </button>
             <button onclick="setCardFilter('practice')" id="filter-practice"
               class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white">
               Practice Again
-            </button>
-            <button onclick="setCardFilter('mastered')" id="filter-mastered"
-              class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950 text-slate-400 border border-slate-800 hover:text-white">
-              Mastered
             </button>
           </div>
         </div>
@@ -1263,7 +1263,7 @@
     };
 
     // UI Filters & Layout
-    let currentFilter = "all";        // 'all' | 'unrevealed' | 'practice' | 'mastered'
+    let currentFilter = "all";        // 'all' | 'mastered' | 'unmastered' | 'practice'
     let currentLibraryFilter = "all"; // 'all' | 'completed' | 'pending'
     let isTwoColDesktop = false;
     let fullStoryMode = "both";       // 'both' | 'telugu' | 'english'
@@ -2128,6 +2128,7 @@
       const selEnd = restoreIdx !== null ? prevActive.selectionEnd : null;
 
       grid.innerHTML = "";
+      updateRevealAllBtnUI();
 
       if (!story.pairs || story.pairs.length === 0) {
         grid.innerHTML = `
@@ -2147,7 +2148,7 @@
         const st = getStoryCardState(story.id, idx);
 
         // Apply active filter
-        if (currentFilter === "unrevealed" && st.revealed) return;
+        if (currentFilter === "unmastered" && st.status === "mastered") return;
         if (currentFilter === "practice" && st.status !== "practice") return;
         if (currentFilter === "mastered" && st.status !== "mastered") return;
 
@@ -2194,7 +2195,7 @@
               </button>
               <button type="button" onclick="toggleCardReveal(${idx})"
                 class="touch-target px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${st.revealed ? "bg-slate-800 text-slate-200 hover:bg-slate-700" : "bg-cyan-500/20 text-cyan-200 border border-cyan-500/30 hover:bg-cyan-600/35"}">
-                ${st.revealed ? "Hide English" : "Reveal English"}
+                ${st.revealed ? "Hide" : "English"}
               </button>
             </div>
           </div>
@@ -2322,11 +2323,25 @@
       scheduleAutoSaveProgress(250);
     };
 
+    function updateRevealAllBtnUI() {
+      const btn = document.getElementById("reveal-all-btn");
+      if (!btn) return;
+      const story = getActiveStory();
+      if (!story || !story.pairs || story.pairs.length === 0) {
+        btn.innerHTML = "👁 Reveal All";
+        return;
+      }
+      const allRevealed = story.pairs.every((_, idx) => getStoryCardState(story.id, idx).revealed);
+      btn.innerHTML = allRevealed ? "🙈 Collapse All" : "👁 Reveal All";
+    }
+
     window.revealAllCards = function () {
       const story = getActiveStory();
-      if (!story) return;
+      if (!story || !story.pairs || story.pairs.length === 0) return;
+      const allRevealed = story.pairs.every((_, idx) => getStoryCardState(story.id, idx).revealed);
+      const nextState = !allRevealed;
       story.pairs.forEach((_, idx) => {
-        getStoryCardState(story.id, idx).revealed = true;
+        getStoryCardState(story.id, idx).revealed = nextState;
       });
       renderRecallCards();
       flushCloudUploadForActiveProfile();
@@ -2351,7 +2366,7 @@
     };
 
     function updateFilterPillsUI() {
-      ["all", "unrevealed", "practice", "mastered"].forEach((f) => {
+      ["all", "mastered", "unmastered", "practice"].forEach((f) => {
         const btn = document.getElementById(`filter-${f}`);
         if (f === currentFilter) {
           btn.className = "filter-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-gradient-to-r from-cyan-500 to-indigo-600 text-white";
